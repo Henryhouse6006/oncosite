@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les cancers par spécialité — Dr Canova — OncoInfo</title>
+  <meta name="description" content="35 cancers couverts par spécialité : digestif, thorax, gynécologie, urologie, ORL, dermatologie, neurologie, sarcomes. Sous-types, parcours, thérapeutiques.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* ── Sticky specialty nav ── */
+    .spec-nav {
+      position: sticky;
+      top: 72px;
+      z-index: 50;
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .spec-nav::-webkit-scrollbar { display: none; }
+    .spec-nav-inner {
+      display: flex;
+      gap: 0;
+      padding: 0 24px;
+    }
+    .spec-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 20px;
+      font-size: .82rem;
+      color: var(--gray-600);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .spec-nav-link:hover, .spec-nav-link.active {
+      color: var(--navy);
+      border-bottom-color: var(--sky);
+    }
+
+    /* ── Specialty section ── */
+    .spec-section {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .spec-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .spec-header-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .spec-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 0 0 4px;
+    }
+    .spec-header p {
+      font-size: .9rem;
+      color: var(--gray-500);
+      margin: 0;
+    }
+
+    /* ── Cancer card ── */
+    .cancer-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .cancer-card {
+      background: var(--warm-white);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all .3s ease;
+    }
+    .cancer-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(11,31,58,.1);
+      border-color: var(--sky);
+    }
+    .cancer-card-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .cancer-card-emoji { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
+    .cancer-card-header h3 { font-size: 1rem; margin: 0 0 4px; color: var(--navy); }
+    .cancer-card-header .subtitle { font-size: .78rem; color: var(--gray-400); font-style: italic; }
+
+    .cancer-card-body { padding: 16px 24px 20px; }
+
+    .info-row {
+      margin-bottom: 14px;
+    }
+    .info-row-label {
+      font-size: .72rem;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--sky);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-row-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-100);
+    }
+
+    .subtypes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .subtype-tag {
+      background: var(--cream);
+      color: var(--navy);
+      border: 1px solid var(--gray-200);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: .75rem;
+    }
+
+    .pathway-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .pathway-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .82rem;
+      color: var(--gray-600);
+      line-height: 1.4;
+    }
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--sky);
+      color: #fff;
+      font-size: .65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .treatments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .treatment-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(45,125,210,.08);
+      border: 1px solid rgba(45,125,210,.2);
+      color: var(--navy);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: .75rem;
+    }
+
+    /* Hero page */
+    .page-hero {
+      background: linear-gradient(135deg, #0B1F3A 0%, #1A3A64 100%);
+      padding: 100px 0 60px;
+      text-align: center;
+    }
+    .page-hero h1 { color: #fff; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px; }
+    .page-hero p { color: rgba(255,255,255,.75); max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+    .page-hero .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+    }
+    .page-hero .stats div { text-align: center; }
+    .page-hero .stats strong { display: block; font-size: 2rem; color: #7ee8d8; font-family: 'Playfair Display', serif; }
+    .page-hero .stats span { font-size: .78rem; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .06em; }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="nav" id="main-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-mark">O+</div>
+        <span>Onco<strong>Info</strong></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="cancers.html" style="color:var(--sky);">Les cancers</a></li>
+        <li><a href="comprendre-cancer.html">Comprendre</a></li>
+        <li><a href="traitements.html">Traitements</a></li>
+        <li><a href="radiotherapie.html">Radiothérapie</a></li>
+        <li><a href="effets-secondaires.html">Effets secondaires</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="dark-toggle" id="dark-toggle" aria-label="Mode sombre">🌙</button>
+        <button class="nav-burger" id="nav-burger" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Les cancers par spécialité</h1>
+    <p>Pour chaque cancer : sous-types histologiques, parcours diagnostique et principales armes thérapeutiques — par le Dr Charles-Henry Canova, oncologue.</p>
+    <div class="stats">
+      <div><strong>35+</strong><span>types de cancer</span></div>
+      <div><strong>8</strong><span>spécialités</span></div>
+      <div><strong>RCP</strong><span>multidisciplinaire</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Sticky nav ── -->
+<nav class="spec-nav" aria-label="Navigation spécialités">
+  <div class="spec-nav-inner">
+    <a href="#digestif" class="spec-nav-link">🫀 Digestif</a>
+    <a href="#thorax" class="spec-nav-link">🫁 Thorax</a>
+    <a href="#gyneco" class="spec-nav-link">🎀 Gynéco</a>
+    <a href="#urologie" class="spec-nav-link">🔵 Urologie</a>
+    <a href="#orl" class="spec-nav-link">👄 ORL</a>
+    <a href="#dermato" class="spec-nav-link">🌞 Dermato</a>
+    <a href="#neuro" class="spec-nav-link">🧠 Neuro</a>
+    <a href="#sarcomes" class="spec-nav-link">🦴 Sarcomes</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════ DIGESTIF -->
+<section class="spec-section" id="digestif">
+  <div class="container">
+    <div class="spec-header reveal">
+      <div class="spec-header-icon" style="background:rgba(230,126,34,.12);">🫀</div>
+      <div>
+        <h2>Appareil digestif</h2>
+        <p>7 cancers · Cancers les plus fréquents en France après le poumon et le sein</p>
+      </div>
+    </div>
+    <div class="cancer-cards">
+
+      <!-- Colorectal -->
+      <div class="cancer-card reveal" id="colorectal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟠</span>
+          <div>
+            <h3>Cancer colorectal</h3>
+            <span class="subtitle">Côlon & Rectum — 2e cancer en France</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Adénocarcinome (95%)</span>
+              <span class="subtype-tag">Cancer du côlon</span>
+              <span class="subtype-tag">Cancer du rectum</span>
+              <span class="subtype-tag">Carcinome mucineux</span>
+              <span class="subtype-tag">MSI-H / MSS</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Coloscopie + biopsie — dépistage FIT 50-74 ans</div>
+              <div class="pathway-step"><span class="step-num">2</span>Scanner TAP, IRM pelvienne (rectum), ACE, RAS/BRAF/MSI</div>
+              <div class="pathway-step"><span class="step-num">3</span>Chirurgie ± radio(chimio)thérapie néoadjuvante (rectum)</div>
+              <div class="pathway-step"><span class="step-num">4</span>Chimiothérapie adjuvante si stade III</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">💊 FOLFOX / FOLFIRI</span>
+              <span class="treatment-tag">🎯 Anti-VEGF (bévacizumab)</span>
+              <span class="treatment-tag">🎯 Anti-EGFR (cétuximab)</span>
+              <span class="treatment-tag">🛡️ Immunothérapie si MSI-H</span>
+              <span class="treatment-tag">☢️ Radiochimiothérapie rectum</span>
+              <span class="treatment-tag">🔪 Chirurgie laparoscopique</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estomac -->
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟡</span>
+          <div>
+            <h3>Cancer de l'estomac</h3>
+            <span class="subtitle">Gastrique — Helicobacter pylori, facteur étiologique majeur</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Adénocarcinome gastrique</span>
+              <span class="subtype-tag">Type intestinal (Lauren)</span>
+              <span class="subtype-tag">Type diffus / linite plastique</span>
+              <span class="subtype-tag">HER2+ (~15%)</span>
+              <span class="subtype-tag">MSI-H</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>FOGD + biopsies multiples (éradication HP)</div>
+              <div class="pathway-step"><span class="step-num">2</span>Scanner TAP, écho-endoscopie, laparoscopie de staging si avancé</div>
+              <div class="pathway-step"><span class="step-num">3</span>Bilan moléculaire : HER2, MSI, PDL1, EBV</div>
+              <div class="pathway-step"><span class="step-num">4</span>Chirurgie (gastrectomie) ± chimiothérapie péri-opératoire</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">💊 FLOT (péri-op)</span>
+              <span class="treatment-tag">🎯 Trastuzumab si HER2+</span>
+              <span class="treatment-tag">🛡️ Nivolumab + chimio</span>
+              <span class="treatment-tag">🔪 Gastrectomie totale/partielle</span>
+              <span class="treatment-tag">☢️ Radiothérapie palliative</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Œsophage -->
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🔴</span>
+          <div>
+            <h3>Cancer de l'œsophage</h3>
+            <span class="subtitle">Épidermoïde ou adénocarcinome sur Barrett</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Carcinome épidermoïde (SCC)</span>
+              <span class="subtype-tag">Adénocarcinome sur endobrachyœsophage</span>
+              <span class="subtype-tag">Jonction œso-gastrique (Siewert)</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>FOGD + biopsies, échoendoscopie, scanner TAP</div>
+              <div class="pathway-step"><span class="step-num">2</span>TEP-TDM, bilan nutritionnel indispensable</div>
+              <div class="pathway-step"><span class="step-num">3</span>Radiochimiothérapie néoadjuvante puis chirurgie si résécable</div>
+              <div class="pathway-step"><span class="step-num">4</span>RCC exclusive si inopérable</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">☢️ Radiochimiothérapie concomitante</span>
+              <span class="treatment-tag">🔪 Œsophagectomie</span>
+              <span class="treatment-tag">💊 FOLFOX / Carboplatine-taxol</span>
+              <span class="treatment-tag">🛡️ Nivolumab maintenance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pancréas -->
+      <div class="cancer-card reveal" id="pancreas">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟤</span>
+          <div>
+            <h3>Cancer du pancréas</h3>
+            <span class="subtitle">Adénocarcinome canalaire — diagnostic souvent tardif</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Adénocarcinome canalaire (90%)</span>
+              <span class="subtype-tag">Tumeurs neuroendocrines (TNE)</span>
+              <span class="subtype-tag">Cystadénocarcinome</span>
+              <span class="subtype-tag">BRCA1/2 muté</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Scanner pancréatique injecté, IRM/CPRM, écho-endoscopie</div>
+              <div class="pathway-step"><span class="step-num">2</span>CA 19-9, bilan nutritionnel, évaluation résécabilité vasculaire</div>
+              <div class="pathway-step"><span class="step-num">3</span>DPC ou pancréatectomie gauche si résécable</div>
+              <div class="pathway-step"><span class="step-num">4</span>Soins de support précoces : douleur, enzymes, nutrition</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">💊 FOLFIRINOX modifié</span>
+              <span class="treatment-tag">💊 Gemcitabine + nab-paclitaxel</span>
+              <span class="treatment-tag">🔪 Duodéno-pancréatectomie</span>
+              <span class="treatment-tag">🎯 Olaparib si BRCA</span>
+              <span class="treatment-tag">☢️ Radiothérapie stéréotaxique</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHC -->
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟫</span>
+          <div>
+            <h3>Carcinome hépatocellulaire</h3>
+            <span class="subtitle">Foie — Cirrhose, VHB/VHC comme terrain</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">CHC sur cirrhose</span>
+              <span class="subtype-tag">CHC sur VHB/VHC</span>
+              <span class="subtype-tag">CHC sur NASH</span>
+              <span class="subtype-tag">Carcinome fibrolamellaire (rare)</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Scanner/IRM hépatique (critères LIRADS), AFP</div>
+              <div class="pathway-step"><span class="step-num">2</span>Bilan hépatique, Child-Pugh, MELD, biopsie si doute</div>
+              <div class="pathway-step"><span class="step-num">3</span>Classification BCLC pour décision thérapeutique</div>
+              <div class="pathway-step"><span class="step-num">4</span>Discussion greffe hépatique si critères de Milan</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Résection / Transplantation</span>
+              <span class="treatment-tag">🎯 Ablation radiofréquence</span>
+              <span class="treatment-tag">🩸 TACE / TARE (Y90)</span>
+              <span class="treatment-tag">🎯 Sorafénib / Lénvatinib</span>
+              <span class="treatment-tag">🛡️ Atézolizumab + bévacizumab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cholangiocarcinome -->
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟢</span>
+          <div>
+            <h3>Cholangiocarcinome</h3>
+            <span class="subtitle">Voies biliaires — intrahépatique, hilaire, distal</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Intrahépatique (iCCA)</span>
+              <span class="subtype-tag">Hilaire / Klatskin (pCCA)</span>
+              <span class="subtype-tag">Distal (dCCA)</span>
+              <span class="subtype-tag">IDH1/2 muté</span>
+              <span class="subtype-tag">FGFR2 réarrangé</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>IRM hépatique + bili-IRM, scanner TAP, CA 19-9</div>
+              <div class="pathway-step"><span class="step-num">2</span>Biopsie + NGS : IDH1/2, FGFR2, MSI, BRAF, HER2</div>
+              <div class="pathway-step"><span class="step-num">3</span>Chirurgie si résécable (résection R0)</div>
+              <div class="pathway-step"><span class="step-num">4</span>Drainage biliaire si ictère obstructif</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">💊 Gemcitabine + cisplatine</span>
+              <span class="treatment-tag">🛡️ Durvalumab + chimio</span>
+              <span class="treatment-tag">🎯 Ivosidenib si IDH1</span>
+              <span class="treatment-tag">🎯 Pemigatinib si FGFR2</span>
+              <span class="treatment-tag">🔪 Chirurgie R0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anus -->
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟣</span>
+          <div>
+            <h3>Cancer de l'anus</h3>
+            <span class="subtitle">Carcinome épidermoïde — HPV dans 90% des cas</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Carcinome épidermoïde (90%)</span>
+              <span class="subtype-tag">Canal anal vs marge anale</span>
+              <span class="subtype-tag">Adénocarcinome (rare)</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Anuscopie + biopsie, IRM pelvienne, scanner TAP, TEP</div>
+              <div class="pathway-step"><span class="step-num">2</span>Sérologies HIV, HPV génotypage</div>
+              <div class="pathway-step"><span class="step-num">3</span>Radiochimiothérapie concomitante : traitement de référence</div>
+              <div class="pathway-step"><span class="step-num">4</span>Chirurgie (AAP) réservée aux échecs ou récidives</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">☢️ Radiochimiothérapie (5-FU + MMC)</span>
+              <span class="treatment-tag">🛡️ Immunothérapie si récidive</span>
+              <span class="treatment-tag">🔪 AAP si échec RCC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /cancer-cards -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ THORAX -->
+<section class="spec-section" id="thorax" style="background:var(--cream);">
+  <div class="container">
+    <div class="spec-header reveal">
+      <div class="spec-header-icon" style="background:rgba(52,152,219,.12);">🫁</div>
+      <div>
+        <h2>Thorax</h2>
+        <p>3 cancers · Le cancer du poumon est la 1re cause de mortalité par cancer</p>
+      </div>
+    </div>
+    <div class="cancer-cards">
+
+      <!-- CBNPC -->
+      <div class="cancer-card reveal" id="poumon">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🔵</span>
+          <div>
+            <h3>Cancer du poumon non à petites cellules</h3>
+            <span class="subtitle">CBNPC — 85% des cancers bronchiques</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Adénocarcinome (~45%)</span>
+              <span class="subtype-tag">Carcinome épidermoïde (~30%)</span>
+              <span class="subtype-tag">EGFR muté (15%)</span>
+              <span class="subtype-tag">ALK réarrangé (5%)</span>
+              <span class="subtype-tag">KRAS G12C (13%)</span>
+              <span class="subtype-tag">PDL1 ≥50%</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Scanner thoracique, TEP-TDM, IRM cérébrale</div>
+              <div class="pathway-step"><span class="step-num">2</span>Biopsie + NGS complet : EGFR, ALK, ROS1, KRAS, MET, RET, BRAF, PDL1</div>
+              <div class="pathway-step"><span class="step-num">3</span>Chirurgie si stade I-II opérable (lobectomie)</div>
+              <div class="pathway-step"><span class="step-num">4</span>Radiochimiothérapie stade III ± durvalumab consolidation</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🎯 Osimertinib (EGFR)</span>
+              <span class="treatment-tag">🎯 Alectinib (ALK)</span>
+              <span class="treatment-tag">🎯 Sotorasib (KRAS G12C)</span>
+              <span class="treatment-tag">🛡️ Pembrolizumab</span>
+              <span class="treatment-tag">☢️ SBRT stade I inopérable</span>
+              <span class="treatment-tag">💊 Carboplatine + taxol</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CBPC -->
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">⚫</span>
+          <div>
+            <h3>Cancer du poumon à petites cellules</h3>
+            <span class="subtitle">CBPC — Très agressif, très chimiosensible</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Forme limitée (LD)</span>
+              <span class="subtype-tag">Forme étendue (ED)</span>
+              <span class="subtype-tag">SIADH, Cushing paranéoplasique</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Scanner TAP, IRM cérébrale, scintigraphie osseuse</div>
+              <div class="pathway-step"><span class="step-num">2</span>Biopsie (souvent fibroscopie ou trans-thoracique)</div>
+              <div class="pathway-step"><span class="step-num">3</span>Chimio-immunothérapie ± radiochimiothérapie (forme limitée)</div>
+              <div class="pathway-step"><span class="step-num">4</span>Irradiation cérébrale prophylactique discutée</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">💊 Carboplatine + étoposide</span>
+              <span class="treatment-tag">🛡️ Atézolizumab 1re ligne</span>
+              <span class="treatment-tag">☢️ Radiochimiothérapie (LD)</span>
+              <span class="treatment-tag">☢️ Irradiation cérébrale (IPC)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mésothéliome -->
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🩶</span>
+          <div>
+            <h3>Mésothéliome pleural</h3>
+            <span class="subtitle">Amiante — Maladie professionnelle reconnue</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Épithélioïde (meilleur pronostic)</span>
+              <span class="subtype-tag">Sarcomatoïde</span>
+              <span class="subtype-tag">Biphasique</span>
+              <span class="subtype-tag">BAP1 muté</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Scanner TAP, IRM thoracique, TEP</div>
+              <div class="pathway-step"><span class="step-num">2</span>Biopsie pleurale (thoracoscopie recommandée), IHC + BAP1</div>
+              <div class="pathway-step"><span class="step-num">3</span>Déclaration en maladie professionnelle</div>
+              <div class="pathway-step"><span class="step-num">4</span>Chimioimmunothérapie première ligne</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🛡️ Nivolumab + ipilimumab</span>
+              <span class="treatment-tag">💊 Cisplatine + pémétrexed</span>
+              <span class="treatment-tag">🔪 Pleurectomie/décortication</span>
+              <span class="treatment-tag">☢️ Radiothérapie palliative</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ GYNÉCO -->
+<section class="spec-section" id="gyneco">
+  <div class="container">
+    <div class="spec-header reveal">
+      <div class="spec-header-icon" style="background:rgba(233,30,140,.1);">🎀</div>
+      <div>
+        <h2>Gynécologie & Sein</h2>
+        <p>6 cancers · Le cancer du sein est le plus fréquent chez la femme</p>
+      </div>
+    </div>
+    <div class="cancer-cards">
+
+      <!-- Sein -->
+      <div class="cancer-card reveal" id="sein">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🎀</span>
+          <div>
+            <h3>Cancer du sein</h3>
+            <span class="subtitle">1er cancer féminin — 61 000 cas/an en France</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Luminal A (RE+/RP+ HER2- Ki67 bas)</span>
+              <span class="subtype-tag">Luminal B</span>
+              <span class="subtype-tag">HER2 enrichi</span>
+              <span class="subtype-tag">Triple négatif (TNBC)</span>
+              <span class="subtype-tag">BRCA1/2 muté</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Mammographie + échographie + biopsie</div>
+              <div class="pathway-step"><span class="step-num">2</span>RE, RP, HER2, Ki67, grade SBR, ganglion sentinelle</div>
+              <div class="pathway-step"><span class="step-num">3</span>Chirurgie conservatrice ou mastectomie ± reconstruction</div>
+              <div class="pathway-step"><span class="step-num">4</span>Traitement adjuvant selon sous-type moléculaire</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">💊 Anthracyclines + taxanes</span>
+              <span class="treatment-tag">🎯 Trastuzumab / T-DXd (HER2+)</span>
+              <span class="treatment-tag">💉 Tamoxifène / Inhibiteurs aromatase</span>
+              <span class="treatment-tag">🎯 CDK4/6 inhibiteurs</span>
+              <span class="treatment-tag">🛡️ Pembrolizumab (TNBC)</span>
+              <span class="treatment-tag">☢️ Radiothérapie adjuvante</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ovaire -->
+      <div class="cancer-card reveal" id="ovaire">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟡</span>
+          <div>
+            <h3>Cancer de l'ovaire</h3>
+            <span class="subtitle">Diagnostic souvent tardif — BRCA1/2 dans 15-20%</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Séreux de haut grade (70%)</span>
+              <span class="subtype-tag">Endométrioïde</span>
+              <span class="subtype-tag">Cellules claires</span>
+              <span class="subtype-tag">Mucineux</span>
+              <span class="subtype-tag">BRCA1/2 muté</span>
+              <span class="subtype-tag">HRD (déficit recombinaison homologue)</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Échographie pelvienne, scanner TAP, CA125, HE4</div>
+              <div class="pathway-step"><span class="step-num">2</span>Chirurgie première de cytoréduction (si résécable)</div>
+              <div class="pathway-step"><span class="step-num">3</span>Chimiothérapie néoadjuvante si non résécable d'emblée</div>
+              <div class="pathway-step"><span class="step-num">4</span>Test BRCA germinale + somatique, statut HRD</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">💊 Carboplatine + paclitaxel</span>
+              <span class="treatment-tag">🎯 Bévacizumab</span>
+              <span class="treatment-tag">🎯 Inhibiteurs PARP (olaparib, niraparib)</span>
+              <span class="treatment-tag">🔪 Chirurgie de cytoréduction</span>
+              <span class="treatment-tag">💊 HIPEC dans certains centres</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endomètre -->
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🔴</span>
+          <div>
+            <h3>Cancer de l'endomètre</h3>
+            <span class="subtitle">1er cancer gynécologique en France — Classification moléculaire FIGO 2023</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Endométrioïde grade 1/2 (NSMP)</span>
+              <span class="subtype-tag">POLE muté (excellent pronostic)</span>
+              <span class="subtype-tag">MMRd / MSI-H</span>
+              <span class="subtype-tag">p53 anormal (haut risque)</span>
+              <span class="subtype-tag">Cellules claires / Séreux</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Biopsie endométriale, IRM pelvienne, classification moléculaire</div>
+              <div class="pathway-step"><span class="step-num">2</span>POLE, MMR, p53 — ganglion sentinelle</div>
+              <div class="pathway-step"><span class="step-num">3</span>Hystérectomie totale + annexectomie bilatérale</div>
+              <div class="pathway-step"><span class="step-num">4</span>Adjuvant selon groupe de risque ESGO 2025</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Hystérectomie cœlioscopique</span>
+              <span class="treatment-tag">☢️ Curiethérapie vaginale</span>
+              <span class="treatment-tag">☢️ Radiothérapie externe</span>
+              <span class="treatment-tag">💊 Carboplatine + paclitaxel</span>
+              <span class="treatment-tag">🛡️ Pembrolizumab / Dostarlimab (MMRd)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col utérus -->
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟠</span>
+          <div>
+            <h3>Cancer du col de l'utérus</h3>
+            <span class="subtitle">HPV — Vaccin préventif disponible</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Carcinome épidermoïde (70%)</span>
+              <span class="subtype-tag">Adénocarcinome (25%)</span>
+              <span class="subtype-tag">HPV 16/18 (90% des cas)</span>
+              <span class="subtype-tag">PDL1 / MSI</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Colposcopie + biopsie, IRM pelvienne, scanner TAP</div>
+              <div class="pathway-step"><span class="step-num">2</span>Stadification FIGO clinique + imagerie</div>
+              <div class="pathway-step"><span class="step-num">3</span>Chirurgie si stade IA-IB1 (trachélectomie ou hystérectomie radicale)</div>
+              <div class="pathway-step"><span class="step-num">4</span>RCC si stade IB2+ : radiothérapie + cisplatine + curiethérapie</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">☢️ RCC + curiethérapie utérine</span>
+              <span class="treatment-tag">🔪 Hystérectomie radicale</span>
+              <span class="treatment-tag">🛡️ Pembrolizumab + chimio</span>
+              <span class="treatment-tag">🎯 Bévacizumab métastatique</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vulve -->
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟤</span>
+          <div>
+            <h3>Cancer de la vulve</h3>
+            <span class="subtitle">Rare — HPV ou VIN différencié sur lichen</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Carcinome épidermoïde (90%)</span>
+              <span class="subtype-tag">HPV-induit (VIN usuel)</span>
+              <span class="subtype-tag">Non HPV (VIN différencié / lichen)</span>
+              <span class="subtype-tag">Mélanome vulvaire</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Biopsie vulvaire, IRM pelvienne, scanner TAP</div>
+              <div class="pathway-step"><span class="step-num">2</span>Ganglion sentinelle inguinal si T < 4 cm</div>
+              <div class="pathway-step"><span class="step-num">3</span>Vulvectomie ± lymphadénectomie inguinale</div>
+              <div class="pathway-step"><span class="step-num">4</span>Radiochimiothérapie si marges insuffisantes ou N+</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Vulvectomie partielle/totale</span>
+              <span class="treatment-tag">☢️ RCC adjuvante</span>
+              <span class="treatment-tag">🛡️ Immunothérapie (lignes avancées)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vagin -->
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🩷</span>
+          <div>
+            <h3>Cancer du vagin</h3>
+            <span class="subtitle">Très rare — Souvent traité par radiothérapie exclusive</span>
+          </div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row">
+            <div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Carcinome épidermoïde (85%)</span>
+              <span class="subtype-tag">Adénocarcinome à cellules claires</span>
+              <span class="subtype-tag">Mélanome vaginal</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Examen clinique + biopsie, IRM pelvienne</div>
+              <div class="pathway-step"><span class="step-num">2</span>Éliminer extension d'un cancer col ou endomètre</div>
+              <div class="pathway-step"><span class="step-num">3</span>Radiothérapie ± curiethérapie vaginale : traitement de référence</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">☢️ Radiothérapie externe + curiethérapie</span>
+              <span class="treatment-tag">💊 Cisplatine concomitant</span>
+              <span class="treatment-tag">🔪 Chirurgie cas sélectionnés</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ UROLOGIE -->
+<section class="spec-section" id="urologie" style="background:var(--cream);">
+  <div class="container">
+    <div class="spec-header reveal">
+      <div class="spec-header-icon" style="background:rgba(41,128,185,.12);">🔵</div>
+      <div>
+        <h2>Urologie</h2>
+        <p>5 cancers · Le cancer de la prostate est le 1er cancer de l'homme</p>
+      </div>
+    </div>
+    <div class="cancer-cards">
+
+      <div class="cancer-card reveal" id="prostate">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🔵</span>
+          <div><h3>Cancer de la prostate</h3><span class="subtitle">1er cancer masculin — 60 000 cas/an</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Adénocarcinome acinaire (95%)</span>
+              <span class="subtype-tag">ISUP 1-5 (Gleason)</span>
+              <span class="subtype-tag">Résistant à la castration (CRPC)</span>
+              <span class="subtype-tag">BRCA2 muté</span>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>PSA + TR, IRM prostatique multiparamétrique (PI-RADS)</div>
+              <div class="pathway-step"><span class="step-num">2</span>Biopsies ciblées + systématiques, Gleason/ISUP</div>
+              <div class="pathway-step"><span class="step-num">3</span>Surveillance active (faible risque) ou traitement curatif</div>
+              <div class="pathway-step"><span class="step-num">4</span>Hormonothérapie si métastatique</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Prostatectomie robotique</span>
+              <span class="treatment-tag">☢️ Radiothérapie externe / SBRT</span>
+              <span class="treatment-tag">🌱 Curiethérapie</span>
+              <span class="treatment-tag">💊 Enzalutamide / Abiratérone</span>
+              <span class="treatment-tag">⚛️ Lu-177 PSMA</span>
+              <span class="treatment-tag">🎯 Olaparib si BRCA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟠</span>
+          <div><h3>Cancer du rein</h3><span class="subtitle">Carcinome à cellules claires — souvent découverte fortuite</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Cellules claires (75%)</span>
+              <span class="subtype-tag">Papillaire type 1/2</span>
+              <span class="subtype-tag">Chromophobe</span>
+              <span class="subtype-tag">VHL muté</span>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Scanner abdominal injecté, IRM si doute</div>
+              <div class="pathway-step"><span class="step-num">2</span>Bilan d'extension, biopsie si métastatique</div>
+              <div class="pathway-step"><span class="step-num">3</span>Néphrectomie partielle si possible (préservation néphronique)</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Néphrectomie partielle/totale</span>
+              <span class="treatment-tag">🛡️ Nivolumab + ipilimumab</span>
+              <span class="treatment-tag">🎯 Lénvatinib + pembrolizumab</span>
+              <span class="treatment-tag">🎯 Anti-VEGF (sunitinib, pazopanib)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟡</span>
+          <div><h3>Cancer de la vessie</h3><span class="subtitle">Hématurie — Tabac et expositions professionnelles</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Carcinome urothélial (90%)</span>
+              <span class="subtype-tag">Non infiltrant (Ta, T1, CIS)</span>
+              <span class="subtype-tag">Infiltrant (T2+)</span>
+              <span class="subtype-tag">FGFR3 muté</span>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Cystoscopie + RTUV, cytologie urinaire</div>
+              <div class="pathway-step"><span class="step-num">2</span>Scanner urographique, bilan d'extension</div>
+              <div class="pathway-step"><span class="step-num">3</span>RTUV ± BCG (non infiltrant) ou cystectomie (infiltrant)</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Cystectomie totale</span>
+              <span class="treatment-tag">💊 Cisplatine néoadjuvant</span>
+              <span class="treatment-tag">🛡️ Pembrolizumab / Atézolizumab</span>
+              <span class="treatment-tag">🎯 Erdafitinib (FGFR3)</span>
+              <span class="treatment-tag">🧪 BCG intravésical</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🟢</span>
+          <div><h3>Cancer du testicule</h3><span class="subtitle">Homme jeune — Très bon pronostic global</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Séminome (50%)</span>
+              <span class="subtype-tag">Non-séminome (TGNS)</span>
+              <span class="subtype-tag">Carcinome embryonnaire</span>
+              <span class="subtype-tag">Tératome</span>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Échographie testiculaire, AFP, βHCG, LDH</div>
+              <div class="pathway-step"><span class="step-num">2</span>Orchidectomie inguinale d'emblée (diagnostic + traitement)</div>
+              <div class="pathway-step"><span class="step-num">3</span>Scanner TAP pour staging, +/- TEP séminome</div>
+              <div class="pathway-step"><span class="step-num">4</span>Préservation fertilité avant tout traitement complémentaire</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Orchidectomie inguinale</span>
+              <span class="treatment-tag">💊 BEP (bléomycine + étoposide + cisplatine)</span>
+              <span class="treatment-tag">☢️ Radiothérapie (séminome stade I)</span>
+              <span class="treatment-tag">👁️ Surveillance active stade I</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header">
+          <span class="cancer-card-emoji">🔴</span>
+          <div><h3>Cancer de la verge</h3><span class="subtitle">Rare — Carcinome épidermoïde, HPV dans 50%</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Carcinome épidermoïde (95%)</span>
+              <span class="subtype-tag">HPV-induit / Non HPV</span>
+              <span class="subtype-tag">Mélanome pénien (rare)</span>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Biopsie, IRM locale, ganglion sentinelle inguinal</div>
+              <div class="pathway-step"><span class="step-num">2</span>Chirurgie conservatrice si possible (glansectomie)</div>
+              <div class="pathway-step"><span class="step-num">3</span>Pénectomie partielle ou totale si nécessaire</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Chirurgie conservatrice / Pénectomie</span>
+              <span class="treatment-tag">☢️ Radiothérapie</span>
+              <span class="treatment-tag">💊 Cisplatine + 5-FU (avancé)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ ORL -->
+<section class="spec-section" id="orl">
+  <div class="container">
+    <div class="spec-header reveal">
+      <div class="spec-header-icon" style="background:rgba(142,68,173,.1);">👄</div>
+      <div>
+        <h2>ORL & Tête-cou</h2>
+        <p>7 cancers · Carcinomes épidermoïdes HPV ou tabac-alcool</p>
+      </div>
+    </div>
+    <div class="cancer-cards">
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">👄</span>
+          <div><h3>Cancer de la cavité buccale</h3><span class="subtitle">Tabac + alcool — Lèvre, langue mobile, plancher</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">CE lèvre</span><span class="subtype-tag">CE langue mobile</span><span class="subtype-tag">CE plancher buccal</span><span class="subtype-tag">CE joue / palais dur</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Biopsie, IRM cervicofaciale, scanner TAP, panendoscopie</div>
+              <div class="pathway-step"><span class="step-num">2</span>Chirurgie ± curage ganglionnaire cervical</div>
+              <div class="pathway-step"><span class="step-num">3</span>Radiochimiothérapie adjuvante si facteurs de risque</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Résection + reconstruction</span>
+              <span class="treatment-tag">☢️ RCC adjuvante (cisplatine)</span>
+              <span class="treatment-tag">🛡️ Pembrolizumab / Nivolumab (R/M)</span>
+              <span class="treatment-tag">🎯 Cétuximab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">🦷</span>
+          <div><h3>Cancer de l'oropharynx</h3><span class="subtitle">HPV 16 — Amygdale, base de langue</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">HPV+ p16+ (meilleur pronostic)</span><span class="subtype-tag">HPV- (tabac/alcool)</span><span class="subtype-tag">CE amygdale</span><span class="subtype-tag">CE base de langue</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Biopsie, p16/HPV, IRM, scanner TAP, TEP</div>
+              <div class="pathway-step"><span class="step-num">2</span>Radiochimiothérapie concomitante ou chirurgie (TORS)</div>
+              <div class="pathway-step"><span class="step-num">3</span>De-escalade thérapeutique en cours d'évaluation si HPV+</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">☢️ RCC (cisplatine 100 mg/m²)</span>
+              <span class="treatment-tag">🔪 TORS (robotic)</span>
+              <span class="treatment-tag">🛡️ Pembrolizumab (R/M, 1re ligne)</span>
+              <span class="treatment-tag">🎯 Cétuximab + RT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">🎙️</span>
+          <div><h3>Cancer du larynx</h3><span class="subtitle">Tabac — Dysphonie persistante signe d'alerte</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">Glottique (corde vocale)</span><span class="subtype-tag">Supraglottique</span><span class="subtype-tag">Sous-glottique</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Nasofibroscopie, biopsie, IRM, scanner TAP</div>
+              <div class="pathway-step"><span class="step-num">2</span>Chirurgie conservatrice ou RCC selon stade</div>
+              <div class="pathway-step"><span class="step-num">3</span>Laryngectomie totale si échec ou stade avancé</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Cordectomie laser / Laryngectomie partielle</span>
+              <span class="treatment-tag">☢️ RCC (préservation laryngée)</span>
+              <span class="treatment-tag">🔪 Laryngectomie totale</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">👃</span>
+          <div><h3>Hypopharynx, Rhinopharynx, Sinus, Glandes salivaires</h3><span class="subtitle">ORL — Spécificités par localisation</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes">
+              <span class="subtype-tag">Hypopharynx : CE, mauvais pronostic</span>
+              <span class="subtype-tag">Rhinopharynx : EBV, IMRT+++</span>
+              <span class="subtype-tag">Sinus : adénocarcinome (bois)</span>
+              <span class="subtype-tag">Parotide : carcinome mucoépidermoïde</span>
+              <span class="subtype-tag">Glandes salivaires : carcinome adénoïde kystique</span>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours commun ORL</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>IRM cervicofaciale + scanner TAP ± TEP</div>
+              <div class="pathway-step"><span class="step-num">2</span>Biopsie + sérologie EBV (rhinopharynx)</div>
+              <div class="pathway-step"><span class="step-num">3</span>RCP en centre expert ORL</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">☢️ IMRT de haute précision</span>
+              <span class="treatment-tag">💊 Cisplatine / Carboplatine</span>
+              <span class="treatment-tag">🔪 Chirurgie selon localisation</span>
+              <span class="treatment-tag">🛡️ Pembrolizumab (R/M)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ DERMATO -->
+<section class="spec-section" id="dermato" style="background:var(--cream);">
+  <div class="container">
+    <div class="spec-header reveal">
+      <div class="spec-header-icon" style="background:rgba(243,156,18,.12);">🌞</div>
+      <div><h2>Dermatologie</h2><p>3 cancers · Le mélanome est le cancer cutané le plus agressif</p></div>
+    </div>
+    <div class="cancer-cards">
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">⬜</span>
+          <div><h3>Carcinome basocellulaire</h3><span class="subtitle">Cancer cutané le plus fréquent — Excellent pronostic</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">Nodulaire</span><span class="subtype-tag">Superficiel</span><span class="subtype-tag">Sclérodermiforme (infiltrant)</span><span class="subtype-tag">Gorlin syndrome (rare)</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Chirurgie (exérèse marges)</span>
+              <span class="treatment-tag">☢️ Radiothérapie</span>
+              <span class="treatment-tag">🎯 Vismodégib (Hedgehog) si avancé</span>
+              <span class="treatment-tag">🧪 PDT / Imiquimod (superficiel)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">🟥</span>
+          <div><h3>Carcinome épidermoïde cutané</h3><span class="subtitle">UV, immunodépression — Risque métastatique ganglionnaire</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">Kératose actinique → CEC</span><span class="subtype-tag">Forme invasive</span><span class="subtype-tag">Forme à haut risque (profond, périnerveux)</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Exérèse chirurgicale large</span>
+              <span class="treatment-tag">☢️ Radiothérapie adjuvante</span>
+              <span class="treatment-tag">🛡️ Cémiplimab (anti-PD1) si avancé</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal" id="melanome">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">🖤</span>
+          <div><h3>Mélanome cutané</h3><span class="subtitle">BRAF V600E — Révolution thérapeutique par immuno et ciblées</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">Superficiel extensif (70%)</span><span class="subtype-tag">Nodulaire (agressif)</span><span class="subtype-tag">Acral lentigineux</span><span class="subtype-tag">Lentigo malin (visage)</span><span class="subtype-tag">BRAF V600E muté (50%)</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>Exérèse diagnostique, Breslow, ulcération, mitoses</div>
+              <div class="pathway-step"><span class="step-num">2</span>Ganglion sentinelle si Breslow > 0,8 mm</div>
+              <div class="pathway-step"><span class="step-num">3</span>Scanner TAP + TEP si stade III/IV, statut BRAF</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Exérèse marges adaptées</span>
+              <span class="treatment-tag">🛡️ Nivolumab / Pembrolizumab</span>
+              <span class="treatment-tag">🛡️ Ipilimumab + nivolumab</span>
+              <span class="treatment-tag">🎯 Dabrafenib + tramétinib (BRAF+)</span>
+              <span class="treatment-tag">☢️ Radiochirurgie (métastases cérébrales)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ NEURO -->
+<section class="spec-section" id="neuro">
+  <div class="container">
+    <div class="spec-header reveal">
+      <div class="spec-header-icon" style="background:rgba(26,188,156,.12);">🧠</div>
+      <div><h2>Neurologie</h2><p>4 tumeurs cérébrales · Classification OMS 2021 intégrant la biologie moléculaire</p></div>
+    </div>
+    <div class="cancer-cards">
+
+      <div class="cancer-card reveal" id="glioblastome">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">🧠</span>
+          <div><h3>Glioblastome</h3><span class="subtitle">Grade 4 OMS — IDH sauvage — Pronostic sévère</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">GBM IDH-sauvage (95%)</span><span class="subtype-tag">MGMT méthylé (meilleure réponse chimio)</span><span class="subtype-tag">EGFR amplifié</span><span class="subtype-tag">TERT muté</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>IRM cérébrale avec gadolinium, spectroscopie</div>
+              <div class="pathway-step"><span class="step-num">2</span>Résection maximale (guidée par fluorescence 5-ALA)</div>
+              <div class="pathway-step"><span class="step-num">3</span>Radio + témozolomide (Stupp) ± TTFields</div>
+              <div class="pathway-step"><span class="step-num">4</span>Analyse moléculaire : IDH, MGMT, TERT, EGFR</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Résection 5-ALA guidée</span>
+              <span class="treatment-tag">☢️ RT 60 Gy</span>
+              <span class="treatment-tag">💊 Témozolomide (Stupp)</span>
+              <span class="treatment-tag">⚡ TTFields (Optune)</span>
+              <span class="treatment-tag">💊 Bévacizumab en récidive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">🟢</span>
+          <div><h3>Astrocytome & Oligodendrogliome</h3><span class="subtitle">IDH muté — Grades 2 à 4 OMS 2021</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">Astrocytome IDH-muté (grade 2/3/4)</span><span class="subtype-tag">Oligodendrogliome IDH-muté + 1p/19q codélété</span><span class="subtype-tag">ATRX muté (astrocytome)</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>IRM multimodale (perfusion, spectro, DTI)</div>
+              <div class="pathway-step"><span class="step-num">2</span>Chirurgie éveillée si proche zone éloquente</div>
+              <div class="pathway-step"><span class="step-num">3</span>Radiothérapie ± chimio (PCV ou témozolomide)</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Résection (chirurgie éveillée)</span>
+              <span class="treatment-tag">☢️ Radiothérapie focale</span>
+              <span class="treatment-tag">💊 PCV / Témozolomide</span>
+              <span class="treatment-tag">🎯 Vorasidenib (IDH1/2 grade 2)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">🩶</span>
+          <div><h3>Méningiome</h3><span class="subtitle">Tumeur méningée — Souvent bénigne (grade 1)</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">Grade 1 OMS (bénin)</span><span class="subtype-tag">Grade 2 (atypique)</span><span class="subtype-tag">Grade 3 (anaplasique)</span><span class="subtype-tag">NF2 muté</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>IRM cérébrale ± TEP-DOTATE (récepteurs somatostatine)</div>
+              <div class="pathway-step"><span class="step-num">2</span>Surveillance si petit, asymptomatique, grade 1</div>
+              <div class="pathway-step"><span class="step-num">3</span>Chirurgie si symptomatique ou croissance</div>
+              <div class="pathway-step"><span class="step-num">4</span>Radiochirurgie (Gamma Knife) si inaccessible</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Résection neurochirurgicale</span>
+              <span class="treatment-tag">☢️ Radiochirurgie stéréotaxique</span>
+              <span class="treatment-tag">☢️ Radiothérapie fractionnée (grade 2/3)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SARCOMES -->
+<section class="spec-section" id="sarcomes" style="background:var(--cream);">
+  <div class="container">
+    <div class="spec-header reveal">
+      <div class="spec-header-icon" style="background:rgba(192,57,43,.1);">🦴</div>
+      <div><h2>Sarcomes</h2><p>4 entités · Tumeurs rares — Prise en charge impérativement en centre expert</p></div>
+    </div>
+    <div class="cancer-cards">
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">🔴</span>
+          <div><h3>Sarcomes des tissus mous</h3><span class="subtitle">STM — Plus de 50 sous-types histologiques</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">Liposarcome</span><span class="subtype-tag">Léiomyosarcome</span><span class="subtype-tag">Synovialosarcome (SYT-SSX)</span><span class="subtype-tag">GIST (c-KIT/PDGFRA)</span><span class="subtype-tag">Angiosarcome</span><span class="subtype-tag">MFH / Pléomorphe</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>IRM locale + scanner TAP, biopsie dans centre expert</div>
+              <div class="pathway-step"><span class="step-num">2</span>Panel NGS : fusion, KIT, PDGFRA, MDM2, CDK4</div>
+              <div class="pathway-step"><span class="step-num">3</span>Chirurgie R0 en centre de référence RREPS</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Chirurgie R0 (RREPS)</span>
+              <span class="treatment-tag">☢️ Radiothérapie pré/post-op</span>
+              <span class="treatment-tag">💊 Doxorubicine + ifosfamide</span>
+              <span class="treatment-tag">🎯 Imatinib (GIST KIT+)</span>
+              <span class="treatment-tag">🎯 Trabectédine (liposarcome)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">🦴</span>
+          <div><h3>Ostéosarcome</h3><span class="subtitle">Adolescent, adulte jeune — Extrémités des os longs</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">Ostéoblastique (50%)</span><span class="subtype-tag">Chondroblastique</span><span class="subtype-tag">Fibroblastique</span><span class="subtype-tag">Périostique</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>IRM locale, scanner TAP, scintigraphie osseuse, TEP</div>
+              <div class="pathway-step"><span class="step-num">2</span>Biopsie percutanée dans centre RREPS</div>
+              <div class="pathway-step"><span class="step-num">3</span>Chimiothérapie néoadjuvante (MAP) → chirurgie de membre</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">💊 MAP (méthotrexate + adriamycine + cisplatine)</span>
+              <span class="treatment-tag">🔪 Résection-reconstruction osseuse</span>
+              <span class="treatment-tag">💊 Chimiothérapie adjuvante</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">🩶</span>
+          <div><h3>Chondrosarcome</h3><span class="subtitle">Résistant à la chimio — Chirurgie clé</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">Conventionnel grade 1/2/3</span><span class="subtype-tag">Dédifférencié (agressif)</span><span class="subtype-tag">Mésenchymateux</span><span class="subtype-tag">IDH1/2 muté (enchondromatose)</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">🔪 Chirurgie R0 (pilier du traitement)</span>
+              <span class="treatment-tag">☢️ Hadronthérapie (carbone) si inaccessible</span>
+              <span class="treatment-tag">🎯 Ivosidenib si IDH1 muté</span>
+              <span class="treatment-tag">💊 Chimio si dédifférencié</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancer-card reveal">
+        <div class="cancer-card-header"><span class="cancer-card-emoji">⚡</span>
+          <div><h3>Sarcome d'Ewing</h3><span class="subtitle">Enfant, adolescent — EWSR1-FLI1 dans 85%</span></div>
+        </div>
+        <div class="cancer-card-body">
+          <div class="info-row"><div class="info-row-label">Sous-types</div>
+            <div class="subtypes"><span class="subtype-tag">Ewing osseux</span><span class="subtype-tag">PNET extra-osseux</span><span class="subtype-tag">EWSR1-FLI1 (85%)</span><span class="subtype-tag">EWSR1-ERG (10%)</span></div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Parcours</div>
+            <div class="pathway-steps">
+              <div class="pathway-step"><span class="step-num">1</span>IRM locale, scanner TAP, TEP, BOM, biopsie</div>
+              <div class="pathway-step"><span class="step-num">2</span>FISH EWSR1 sur biopsie</div>
+              <div class="pathway-step"><span class="step-num">3</span>Polychimiothérapie première (VDC/IE) puis chirurgie ± RT</div>
+            </div>
+          </div>
+          <div class="info-row"><div class="info-row-label">Thérapeutiques</div>
+            <div class="treatments">
+              <span class="treatment-tag">💊 VDC/IE (vincristine, doxorubicine, cyclophos.)</span>
+              <span class="treatment-tag">🔪 Chirurgie de résection</span>
+              <span class="treatment-tag">☢️ Radiothérapie (si R1 ou inopérable)</span>
+              <span class="treatment-tag">💊 Autogreffe si métastatique</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ── Disclaimer ── -->
+<div class="section section-alt">
+  <div class="container">
+    <div class="disclaimer reveal">
+      ⚕️ <strong>Avertissement :</strong> Ce contenu est informatif et pédagogique. Il ne remplace pas une consultation médicale spécialisée ni une RCP. Les décisions thérapeutiques sont personnalisées et discutées en équipe multidisciplinaire. En cas de question sur votre situation, consultez votre médecin.
+    </div>
+  </div>
+</div>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex; align-items:center; gap:.75rem; margin-bottom:1rem;">
+          <div class="logo-mark">O+</div>
+          <h3 style="margin:0;">OncoInfo</h3>
+        </div>
+        <p><strong>Dr Charles-Henry Canova</strong><br>Oncologue — Ancien Chef de Clinique des Hôpitaux de Paris</p>
+      </div>
+      <div class="footer-col">
+        <h4>Spécialités</h4>
+        <ul>
+          <li><a href="#digestif">Digestif</a></li>
+          <li><a href="#thorax">Thorax</a></li>
+          <li><a href="#gyneco">Gynéco & Sein</a></li>
+          <li><a href="#urologie">Urologie</a></li>
+          <li><a href="#orl">ORL</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Traitements</h4>
+        <ul>
+          <li><a href="traitements.html">Vue d'ensemble</a></li>
+          <li><a href="radiotherapie.html">Radiothérapie</a></li>
+          <li><a href="effets-secondaires.html">Effets secondaires</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="https://www.e-cancer.fr" target="_blank" rel="noopener">INCa ↗</a></li>
+          <li><a href="https://www.esmo.org" target="_blank" rel="noopener">ESMO ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 OncoInfo — Dr Charles-Henry Canova</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  // Active spec nav on scroll
+  const sections = document.querySelectorAll('.spec-section');
+  const navLinks = document.querySelectorAll('.spec-nav-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.spec-nav-link[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
