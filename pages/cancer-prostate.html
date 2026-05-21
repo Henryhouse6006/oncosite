@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancer de la prostate — OncoInfo</title>
+  <meta name="description" content="Comprendre le cancer de la prostate : PSA, score de Gleason, ISUP, chirurgie, radiothérapie, hormonothérapie, chimiothérapie, nouvelles thérapies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .cancer-hero {
+      background: linear-gradient(135deg, #14100a 0%, #2d1f08 40%, #6b4c11 100%);
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cancer-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(180,120,30,0.15) 0%, transparent 60%);
+    }
+    .cancer-hero .ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(180,120,30,0.2);
+      border: 1px solid rgba(180,120,30,0.4);
+      color: #f0c878;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+    }
+    .cancer-hero h1 { font-size:clamp(2.2rem,5vw,3.8rem); color:#fff; margin-bottom:20px; line-height:1.15; }
+    .cancer-hero p.lead { font-size:1.15rem; color:rgba(255,255,255,0.82); max-width:620px; line-height:1.75; }
+    .stats-bar { display:flex; flex-wrap:wrap; gap:32px; margin-top:48px; }
+    .stat-item { text-align:center; }
+    .stat-item strong { display:block; font-size:2rem; color:#f0c878; font-family:var(--font-display); }
+    .stat-item span { font-size:0.82rem; color:rgba(255,255,255,0.65); text-transform:uppercase; letter-spacing:0.06em; }
+
+    /* Gleason/ISUP table */
+    .grade-table { width:100%; border-collapse:collapse; margin-top:20px; }
+    .grade-table th { background:var(--accent-navy); color:#fff; padding:10px 14px; text-align:left; font-size:0.82rem; }
+    .grade-table td { padding:10px 14px; border-bottom:1px solid var(--border); font-size:0.85rem; vertical-align:middle; }
+    .grade-table tr:hover td { background:var(--surface); }
+    .risk-chip { display:inline-block; padding:2px 10px; border-radius:10px; font-size:0.75rem; font-family:var(--font-mono); }
+    .risk-low { background:#d1fae5; color:#065f46; }
+    .risk-int { background:#fef3c7; color:#92400e; }
+    .risk-high { background:#fee2e2; color:#991b1b; }
+    .risk-vhigh { background:#fde8d8; color:#7c2d12; }
+
+    /* PSA chart bars */
+    .psa-range { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+    .psa-row { display:flex; align-items:center; gap:12px; }
+    .psa-label { width:100px; font-size:0.8rem; color:var(--text-secondary); flex-shrink:0; font-family:var(--font-mono); }
+    .psa-bar { flex:1; height:24px; border-radius:6px; display:flex; align-items:center; padding-left:10px; font-size:0.78rem; font-weight:600; }
+    .psa-normal { background:#d1fae5; color:#065f46; }
+    .psa-grey { background:#fef3c7; color:#92400e; }
+    .psa-elev { background:#fee2e2; color:#991b1b; }
+  </style>
+</head>
+<body>
+<nav class="nav" id="mainNav">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-logo"><span class="logo-icon">⚕</span><span>Onco<strong>Info</strong></span></a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../pages/comprendre-cancer.html">Comprendre</a></li>
+      <li><a href="../pages/traitements.html">Traitements</a></li>
+      <li><a href="../pages/radiotherapie.html">Radiothérapie</a></li>
+      <li><a href="../pages/effets-secondaires.html">Effets secondaires</a></li>
+      <li><a href="../pages/faq.html">FAQ</a></li>
+      <li><a href="../pages/a-propos.html">À propos</a></li>
+    </ul>
+    <button class="dark-toggle" id="darkToggle" aria-label="Dark mode">🌙</button>
+  </div>
+</nav>
+
+<section class="cancer-hero">
+  <div class="container">
+    <div class="ribbon">🔵 Cancer de la prostate</div>
+    <h1>Cancer de la prostate :<br>une maladie souvent<br>curable</h1>
+    <p class="lead">Premier cancer de l'homme en France, le cancer de la prostate présente souvent une évolution lente. Grâce aux progrès du diagnostic et des traitements, la survie à 5 ans toutes formes confondues dépasse 93 %.</p>
+    <div class="stats-bar">
+      <div class="stat-item"><strong>60 000</strong><span>nouveaux cas/an</span></div>
+      <div class="stat-item"><strong>1er</strong><span>cancer de l'homme</span></div>
+      <div class="stat-item"><strong>>93 %</strong><span>survie à 5 ans</span></div>
+      <div class="stat-item"><strong>50 ans</strong><span>âge début dépistage</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <!-- Anatomie et PSA -->
+  <section class="section bg-alt reveal">
+    <div class="container">
+      <div class="section-label">Comprendre</div>
+      <h2 class="section-title">La prostate et le PSA</h2>
+      <div class="grid-2" style="align-items:start;">
+        <div>
+          <p>La prostate est une glande de la taille d'une noix, située sous la vessie, devant le rectum. Elle entoure le début de l'urètre et produit une partie du liquide séminal, notamment le PSA (Prostate-Specific Antigen).</p>
+          <h4 style="margin:20px 0 12px;">Le PSA — Un marqueur à interpréter avec nuance</h4>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">Le PSA est une protéine produite par les cellules prostatiques normales et tumorales. Son élévation oriente vers une anomalie, mais n'est pas synonyme de cancer.</p>
+          <div class="psa-range">
+            <div class="psa-row">
+              <span class="psa-label">&lt; 4 ng/mL</span>
+              <div class="psa-bar psa-normal">Normal en général</div>
+            </div>
+            <div class="psa-row">
+              <span class="psa-label">4–10 ng/mL</span>
+              <div class="psa-bar psa-grey">Zone grise — biopsie discutée</div>
+            </div>
+            <div class="psa-row">
+              <span class="psa-label">&gt; 10 ng/mL</span>
+              <div class="psa-bar psa-elev">Élevé — bilan nécessaire</div>
+            </div>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin-top:12px;">Le PSA peut être élevé en cas de prostatite, d'hypertrophie bénigne, de rapport sexuel récent. La cinétique (PSA velocity) et le ratio PSA libre/total apportent des informations complémentaires.</p>
+        </div>
+        <div>
+          <!-- SVG anatomie prostate -->
+          <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:260px;display:block;margin:auto;">
+            <!-- Vessie -->
+            <ellipse cx="130" cy="70" rx="65" ry="50" fill="#cce5ff" stroke="#5a9fd4" stroke-width="1.5"/>
+            <text x="130" y="74" text-anchor="middle" font-size="11" fill="#2c5f8a" font-family="sans-serif" font-weight="600">Vessie</text>
+            <!-- Urètre -->
+            <rect x="122" y="120" width="16" height="70" rx="8" fill="#e8d8f8" stroke="#9b6dbd" stroke-width="1.5"/>
+            <text x="175" y="155" text-anchor="start" font-size="9" fill="#6a3a8a" font-family="sans-serif">Urètre</text>
+            <line x1="172" y1="152" x2="145" y2="155" stroke="#aaa" stroke-width="0.8"/>
+            <!-- Prostate -->
+            <ellipse cx="130" cy="130" rx="45" ry="25" fill="#f9e4c8" stroke="#c8884a" stroke-width="2"/>
+            <text x="130" y="134" text-anchor="middle" font-size="11" fill="#8a4a10" font-family="sans-serif" font-weight="600">Prostate</text>
+            <!-- Rectum -->
+            <ellipse cx="130" cy="190" rx="40" ry="30" fill="#f5d0d0" stroke="#c08080" stroke-width="1.5" opacity="0.7"/>
+            <text x="130" y="194" text-anchor="middle" font-size="10" fill="#7a3030" font-family="sans-serif">Rectum</text>
+            <!-- Vésicules séminales -->
+            <ellipse cx="90" cy="115" rx="22" ry="12" fill="#ffe4c8" stroke="#c8884a" stroke-width="1" transform="rotate(-20,90,115)"/>
+            <ellipse cx="170" cy="115" rx="22" ry="12" fill="#ffe4c8" stroke="#c8884a" stroke-width="1" transform="rotate(20,170,115)"/>
+            <text x="50" y="105" text-anchor="middle" font-size="8" fill="#8a5a20" font-family="sans-serif">Vés. séminale</text>
+            <!-- Muscle sphincter -->
+            <ellipse cx="130" cy="185" rx="10" ry="5" fill="#d0d0ff" stroke="#8080c0" stroke-width="1.5"/>
+            <text x="180" y="188" text-anchor="start" font-size="8" fill="#4040a0" font-family="sans-serif">Sphincter</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grade et risque -->
+  <section class="section reveal">
+    <div class="container">
+      <div class="section-label">Classification</div>
+      <h2 class="section-title">Score de Gleason, grade ISUP et groupes de risque</h2>
+      <p class="section-intro">La biopsie prostatique (12 à 24 prélèvements écho-guidés, guidage IRM possible) permet d'évaluer le grade histologique — facteur pronostique majeur.</p>
+      <div class="grid-2" style="align-items:start;gap:32px;">
+        <div>
+          <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:16px;">Le score de Gleason évalue le degré de différenciation des cellules tumorales (de 1 = bien différencié à 5 = peu différencié). Le score final additionne les deux grades les plus représentés. L'ISUP (grading 1–5) est la classification moderne.</p>
+          <table class="grade-table">
+            <thead>
+              <tr>
+                <th>Gleason</th>
+                <th>ISUP</th>
+                <th>Risque D'Amico</th>
+                <th>Comportement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>≤ 6 (3+3)</td>
+                <td>Grade 1</td>
+                <td><span class="risk-chip risk-low">Faible</span></td>
+                <td>Évolution très lente</td>
+              </tr>
+              <tr>
+                <td>7 (3+4)</td>
+                <td>Grade 2</td>
+                <td><span class="risk-chip risk-int">Intermédiaire</span></td>
+                <td>Favorable</td>
+              </tr>
+              <tr>
+                <td>7 (4+3)</td>
+                <td>Grade 3</td>
+                <td><span class="risk-chip risk-int">Intermédiaire</span></td>
+                <td>Défavorable</td>
+              </tr>
+              <tr>
+                <td>8 (4+4)</td>
+                <td>Grade 4</td>
+                <td><span class="risk-chip risk-high">Élevé</span></td>
+                <td>Agressif</td>
+              </tr>
+              <tr>
+                <td>9–10 (4+5…)</td>
+                <td>Grade 5</td>
+                <td><span class="risk-chip risk-vhigh">Très élevé</span></td>
+                <td>Très agressif</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h4 style="margin-bottom:12px;">L'IRM multiparamétrique (IRM-mp)</h4>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">L'IRM prostatique multiparamétrique est désormais recommandée avant toute biopsie. Elle permet de :</p>
+          <ul class="check-list" style="margin-top:12px;">
+            <li>Localiser les zones suspectes (score PI-RADS 1–5)</li>
+            <li>Guider les biopsies ciblées (fusion IRM-échographie)</li>
+            <li>Évaluer l'extension locale (capsule, vésicules séminales)</li>
+            <li>Détecter les extensions ganglionnaires pelviennes</li>
+          </ul>
+          <div class="alert-box info" style="margin-top:16px;">
+            PI-RADS ≥ 4 : probabilité de cancer cliniquement significatif > 60 %. Biopsies ciblées recommandées.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Traitements -->
+  <section class="section bg-alt reveal">
+    <div class="container">
+      <div class="section-label">Thérapeutique</div>
+      <h2 class="section-title">Options thérapeutiques</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:24px;">
+
+        <div class="card reveal">
+          <div style="font-size:2rem;margin-bottom:10px;">👁️</div>
+          <h3>Surveillance active</h3>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">Pour les cancers à faible risque (ISUP 1, voire 2 sélectionnés). Évite ou retarde les traitements et leurs séquelles. PSA tous les 6 mois, biopsie annuelle ou tous les 2 ans, IRM. Traitement curatif si progression.</p>
+        </div>
+
+        <div class="card reveal">
+          <div style="font-size:2rem;margin-bottom:10px;">🔪</div>
+          <h3>Prostatectomie totale</h3>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">Ablation chirurgicale de la prostate et des vésicules séminales. Laparoscopique ou robotique (da Vinci). Curage ganglionnaire associé si risque intermédiaire/élevé. Séquelles : incontinence (transitoire), dysfonction érectile.</p>
+        </div>
+
+        <div class="card reveal" style="border-left:3px solid var(--accent-sky);">
+          <div style="font-size:2rem;margin-bottom:10px;">☢️</div>
+          <h3>Radiothérapie externe</h3>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">RCMI ou VMAT, 76–80 Gy. Efficacité curative équivalente à la chirurgie pour les formes localisées. ± Hormonothérapie (6 mois si risque intermédiaire, 18–36 mois si risque élevé). Moins de risque d'incontinence.</p>
+          <a href="../pages/radiotherapie.html" class="btn btn-outline" style="margin-top:12px;display:inline-block;font-size:0.82rem;">En savoir plus →</a>
+        </div>
+
+        <div class="card reveal">
+          <div style="font-size:2rem;margin-bottom:10px;">🌱</div>
+          <h3>Curiethérapie</h3>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">Implantation de grains d'iode-125 (bas débit de dose) ou technique Pulse Dose Rate. Indiquée pour les cancers à faible/intermédiaire risque, volume prostatique adapté. Séances en ambulatoire.</p>
+        </div>
+
+        <div class="card reveal">
+          <div style="font-size:2rem;margin-bottom:10px;">💊</div>
+          <h3>Hormonothérapie</h3>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">Déprivation androgénique (castration chimique : analogues LHRH ou anti-androgènes de nouvelle génération : enzalutamide, apalutamide, darolutamide). Indispensable dans les formes métastatiques et à risque élevé.</p>
+        </div>
+
+        <div class="card reveal">
+          <div style="font-size:2rem;margin-bottom:10px;">⚛️</div>
+          <h3>Thérapies innovantes</h3>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">PSMA-thérapie (Lutetium-177 PSMA-617) pour les formes métastatiques résistantes à la castration (essai VISION). Olaparib si mutation BRCA. Cabazitaxel en 2e ligne chimio.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Stéréotaxie prostate -->
+  <section class="section reveal">
+    <div class="container">
+      <div class="section-label">Innovations</div>
+      <h2 class="section-title">SBRT prostatique et nouvelles approches</h2>
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-bottom:12px;">Radiothérapie stéréotaxique (SBRT)</h4>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">Le protocole SBRT (5 séances de 7–8 Gy, protocole HYPO-RT-PC ou PACE) donne des résultats oncologiques comparables à la radiothérapie conventionnelle, avec une durée de traitement de seulement 2 semaines. Très confortable pour le patient.</p>
+          <ul class="check-list" style="margin-top:12px;">
+            <li>5 séances au lieu de 37–39 séances classiques</li>
+            <li>Contrôle du mouvement prostatique par fiduciels</li>
+            <li>Résultats à 5 ans comparables (essai PACE-B)</li>
+            <li>Disponible dans les centres équipés (cyberknife, linac avec MLC HD)</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom:12px;">Traitement focal : HIFU et cryothérapie</h4>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">Pour les cancers unilatéraux de faible volume à risque intermédiaire favorables, des techniques de traitement focal sont en évaluation :</p>
+          <ul class="check-list" style="margin-top:12px;">
+            <li><strong>HIFU focal</strong> (High Intensity Focused Ultrasound) : ultrasons focalisés sous IRM</li>
+            <li><strong>Cryoablation</strong> : congélation guidée écho</li>
+            <li><strong>Photothérapie vasculaire</strong> (TOOKAD) : chimiothérapie photoactivée</li>
+          </ul>
+          <div class="alert-box info" style="margin-top:16px;">
+            Ces techniques sont en cours d'évaluation (essais PART, SPCG-17). Elles sont proposées dans des centres experts dans le cadre d'essais ou de recommandations strictes.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Effets secondaires hormonothérapie -->
+  <section class="section bg-alt reveal">
+    <div class="container">
+      <div class="section-label">Qualité de vie</div>
+      <h2 class="section-title">Vivre avec l'hormonothérapie</h2>
+      <p class="section-intro">La déprivation androgénique est un traitement efficace mais avec des effets secondaires à connaître pour mieux les prévenir et les gérer.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px;">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">🌡️</div>
+          <h4>Bouffées de chaleur</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">70 % des patients. Acupuncture, venlafaxine, cyprotérone ponctuellement efficaces.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">🦴</div>
+          <h4>Ostéoporose</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">Densitométrie osseuse recommandée. Supplémentation Ca/Vit D. Biphosphonates ou dénosumab si T-score < −2,5.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">❤️</div>
+          <h4>Risque cardiovasculaire</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">Syndrome métabolique, dyslipidémie, insulinorésistance. Surveillance cardiologique, activité physique régulière.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">💪</div>
+          <h4>Sarcopénie / Fatigue</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">Prise en charge par activité physique adaptée (APA). Programme de réhabilitation physique recommandé.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">🧠</div>
+          <h4>Troubles cognitifs</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">Difficultés de concentration, mémoire. Réversibles à l'arrêt. Soutien neuropsychologique si nécessaire.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">😔</div>
+          <h4>Dépression / Sexualité</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">Prise en charge psychologique et sexologique. Dispositifs d'aide à l'érection. Dialogue en couple.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">⚕ Onco<strong>Info</strong></div>
+        <p>Information médicale rigoureuse et accessible pour les patients et leurs proches.</p>
+      </div>
+      <div>
+        <h4>Pages cancers</h4>
+        <ul>
+          <li><a href="cancer-sein.html">Cancer du sein</a></li>
+          <li><a href="cancer-poumon.html">Cancer du poumon</a></li>
+          <li><a href="cancer-colorectal.html">Cancer colorectal</a></li>
+          <li><a href="cancer-prostate.html">Cancer de la prostate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="https://www.e-cancer.fr" target="_blank" rel="noopener">INCa</a></li>
+          <li><a href="https://www.esmo.org" target="_blank" rel="noopener">ESMO</a></li>
+          <li><a href="https://www.afu.org" target="_blank" rel="noopener">AFU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>⚠️ Ce site est informatif et ne remplace pas une consultation médicale.</p>
+      <p style="margin-top:8px;font-size:0.8rem;opacity:0.6;">© 2025 OncoInfo — Tous droits réservés</p>
+    </div>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

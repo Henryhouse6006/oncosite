@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprendre le cancer — OncoInfo</title>
+  <meta name="description" content="Comment un cancer se développe-t-il ? Cellule, ADN, mutations, facteurs de risque. Explications claires pour les patients.">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .mechanism-step {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .mechanism-step:last-child { border-bottom: none; }
+    .step-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky), var(--teal));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .risk-factor {
+      background: var(--warm-white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .risk-factor h4 { color: var(--navy); margin-bottom: 0; }
+    .risk-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--gray-400);
+      margin-bottom: 0.25rem;
+    }
+    .cell-schema {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+    }
+    .cancer-stages {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--gray-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .stage-cell {
+      background: var(--warm-white);
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    .stage-cell h4 { font-size: 1rem; color: var(--navy); }
+    @media (max-width: 600px) {
+      .cancer-stages { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="main-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-mark">O+</div>
+        OncoInfo
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="comprendre-cancer.html" class="active">Comprendre</a></li>
+        <li><a href="traitements.html">Traitements</a></li>
+        <li><a href="radiotherapie.html">Radiothérapie</a></li>
+        <li><a href="effets-secondaires.html">Effets secondaires</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-dark-toggle" title="Mode sombre">🌙</button>
+        <button class="nav-burger" id="nav-burger">☰</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Accueil</a>
+      <span>/</span>
+      <span>Comprendre le cancer</span>
+    </div>
+    <span class="section-tag">Mécanismes biologiques</span>
+    <h1>Comprendre le cancer</h1>
+    <p class="lead">Des cellules, de l'ADN, des mutations et des mécanismes de défense. Tout ce qu'il faut savoir pour comprendre comment un cancer se développe.</p>
+  </div>
+</div>
+
+<!-- ════ QU'EST-CE QU'UNE CELLULE -->
+<section class="section" id="cellule">
+  <div class="container">
+    <div class="grid-2" style="align-items:center; gap:4rem;">
+      <div class="reveal">
+        <span class="section-tag">Les bases</span>
+        <h2>La cellule : brique élémentaire de la vie</h2>
+        <p>Le corps humain est composé d'environ <strong>37 000 milliards de cellules</strong>. Chacune possède un noyau contenant l'ADN — notre "programme génétique" — organisé en 46 chromosomes.</p>
+        <p>Les cellules naissent, remplissent leur fonction (transporter l'oxygène, défendre contre les infections, contracter un muscle…), puis meurent de façon programmée. Ce cycle est finement régulé.</p>
+        <div class="info-box">
+          <div class="info-box-icon">🧬</div>
+          <p>L'ADN humain contient environ <strong>3 milliards de paires de bases</strong> et quelque 20 000 gènes. Une erreur dans un gène clé peut suffire à dérègler la cellule.</p>
+        </div>
+      </div>
+      <div class="cell-schema reveal">
+        <!-- SVG schéma cellule -->
+        <svg viewBox="0 0 300 300" width="100%" style="max-width:300px; margin:0 auto; display:block;">
+          <!-- Cellule -->
+          <ellipse cx="150" cy="150" rx="130" ry="110" fill="rgba(45,125,210,0.06)" stroke="#2D7DD2" stroke-width="2" stroke-dasharray="6,3"/>
+          <!-- Noyau -->
+          <ellipse cx="150" cy="145" rx="55" ry="50" fill="rgba(14,158,139,0.12)" stroke="#0E9E8B" stroke-width="2"/>
+          <!-- ADN helix simple -->
+          <path d="M128,120 Q142,132 128,145 Q114,158 128,170" stroke="#0E9E8B" stroke-width="2.5" fill="none"/>
+          <path d="M172,120 Q158,132 172,145 Q186,158 172,170" stroke="#2D7DD2" stroke-width="2.5" fill="none"/>
+          <line x1="135" y1="127" x2="165" y2="127" stroke="#C9952A" stroke-width="1.5" opacity="0.7"/>
+          <line x1="130" y1="138" x2="170" y2="138" stroke="#C9952A" stroke-width="1.5" opacity="0.7"/>
+          <line x1="128" y1="149" x2="172" y2="149" stroke="#C9952A" stroke-width="1.5" opacity="0.7"/>
+          <line x1="130" y1="160" x2="170" y2="160" stroke="#C9952A" stroke-width="1.5" opacity="0.7"/>
+          <line x1="135" y1="170" x2="165" y2="170" stroke="#C9952A" stroke-width="1.5" opacity="0.7"/>
+          <!-- Mitochondrie -->
+          <ellipse cx="85" cy="185" rx="22" ry="12" fill="rgba(201,149,42,0.15)" stroke="#C9952A" stroke-width="1.5" transform="rotate(-30,85,185)"/>
+          <!-- Labels -->
+          <text x="150" y="202" text-anchor="middle" font-size="10" fill="#0E9E8B" font-family="serif">Noyau (ADN)</text>
+          <text x="70" y="210" text-anchor="middle" font-size="9" fill="#9A6E0A" font-family="serif">Mitochondrie</text>
+          <text x="210" y="90" text-anchor="middle" font-size="9" fill="#2D7DD2" font-family="serif">Membrane</text>
+        </svg>
+        <p style="font-size:0.82rem; color:var(--gray-400); margin-top:1rem; text-align:center;">Représentation schématique d'une cellule humaine</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MUTATIONS ET CANCER -->
+<section class="section section-alt" id="mutations">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Comment ça se passe</span>
+      <h2>De la mutation à la tumeur</h2>
+      <p class="lead">Un cancer ne survient pas du jour au lendemain. C'est un processus progressif, sur des années, avec plusieurs "accidents" successifs dans l'ADN.</p>
+    </div>
+
+    <div style="max-width:780px; margin:0 auto;">
+      <div class="mechanism-step reveal">
+        <div class="step-number">1</div>
+        <div>
+          <h4>Mutation de l'ADN</h4>
+          <p>Un "copiage" de l'ADN lors de la division cellulaire peut introduire des erreurs. La plupart sont détectées et corrigées par les systèmes de réparation de la cellule.</p>
+        </div>
+      </div>
+      <div class="mechanism-step reveal">
+        <div class="step-number">2</div>
+        <div>
+          <h4>Dérèglement des gènes contrôleurs</h4>
+          <p>Si les mutations touchent des gènes clés — oncogènes (accélérateurs) ou suppresseurs de tumeurs (freins) — la cellule peut perdre le contrôle de sa division.</p>
+        </div>
+      </div>
+      <div class="mechanism-step reveal">
+        <div class="step-number">3</div>
+        <div>
+          <h4>Échappement à la mort cellulaire programmée</h4>
+          <p>Une cellule normale qui accumule des erreurs se suicide (apoptose). La cellule cancéreuse désactive ce mécanisme et devient "immortelle".</p>
+        </div>
+      </div>
+      <div class="mechanism-step reveal">
+        <div class="step-number">4</div>
+        <div>
+          <h4>Multiplication anarchique</h4>
+          <p>La cellule anormale se divise sans contrôle, formant un clone de cellules identiques qui grossit progressivement : la tumeur.</p>
+        </div>
+      </div>
+      <div class="mechanism-step reveal">
+        <div class="step-number">5</div>
+        <div>
+          <h4>Invasion et métastases</h4>
+          <p>Les cellules acquièrent la capacité d'envahir les tissus voisins, de pénétrer dans les vaisseaux sanguins ou lymphatiques et de coloniser d'autres organes à distance.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="warning-box reveal" style="max-width:780px; margin:2rem auto 0;">
+      <div class="info-box-icon">⚠️</div>
+      <p><strong>À retenir :</strong> L'accumulation de mutations prend généralement des années, parfois des décennies. C'est pourquoi la détection précoce, avant que la tumeur n'envahisse ou ne dissémine, améliore considérablement les chances de guérison.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ STADES -->
+<section class="section" id="stades">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Classification</span>
+      <h2>Comment évalue-t-on le stade d'un cancer ?</h2>
+      <p class="lead">Le stade mesure l'étendue du cancer dans l'organisme. C'est un élément clé pour choisir le traitement.</p>
+    </div>
+
+    <div class="cancer-stages reveal" style="max-width:900px; margin:0 auto 2.5rem;">
+      <div class="stage-cell">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">🔵</div>
+        <h4>Stade I</h4>
+        <p style="font-size:0.85rem; color:var(--gray-400);">Tumeur localisée, petite taille, sans envahissement ganglionnaire</p>
+      </div>
+      <div class="stage-cell">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">🟡</div>
+        <h4>Stade II</h4>
+        <p style="font-size:0.85rem; color:var(--gray-400);">Tumeur plus volumineuse ou quelques ganglions atteints</p>
+      </div>
+      <div class="stage-cell">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">🟠</div>
+        <h4>Stade III</h4>
+        <p style="font-size:0.85rem; color:var(--gray-400);">Atteinte ganglionnaire importante ou extension locale avancée</p>
+      </div>
+      <div class="stage-cell">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">🔴</div>
+        <h4>Stade IV</h4>
+        <p style="font-size:0.85rem; color:var(--gray-400);">Métastases à distance dans d'autres organes</p>
+      </div>
+    </div>
+
+    <div class="info-box reveal" style="max-width:780px; margin:0 auto;">
+      <div class="info-box-icon">💡</div>
+      <p>Les stades I et II sont souvent traités avec une intention curative. Les stades III peuvent l'être également. Le stade IV nécessite en général des traitements systémiques, mais peut dans certains cas être traité de façon curative (ex. : métastases hépatiques résécables d'un cancer colorectal).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FACTEURS DE RISQUE -->
+<section class="section section-alt" id="causes">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Prévention</span>
+      <h2>Causes et facteurs de risque</h2>
+      <p class="lead">La plupart des cancers résultent d'une combinaison de facteurs. Certains sont modifiables, d'autres non.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="risk-factor reveal">
+        <div style="font-size:2rem;">🚬</div>
+        <h4>Tabac</h4>
+        <div class="risk-bar-label"><span>Responsabilité relative</span><span>Élevée</span></div>
+        <div class="progress-bar"><div class="progress-fill" data-width="85%" style="width:0%"></div></div>
+        <p style="font-size:0.85rem;">Premier facteur de risque évitable. Impliqué dans le cancer du poumon, de la vessie, des VADS, du rein et d'autres localisations.</p>
+        <span class="se-tag frequent">Modifiable</span>
+      </div>
+
+      <div class="risk-factor reveal">
+        <div style="font-size:2rem;">🍷</div>
+        <h4>Alcool</h4>
+        <div class="risk-bar-label"><span>Responsabilité relative</span><span>Modérée-élevée</span></div>
+        <div class="progress-bar"><div class="progress-fill" data-width="60%" style="width:0%"></div></div>
+        <p style="font-size:0.85rem;">Facteur de risque pour les cancers du sein, du foie, du côlon, de l'œsophage et de la bouche.</p>
+        <span class="se-tag frequent">Modifiable</span>
+      </div>
+
+      <div class="risk-factor reveal">
+        <div style="font-size:2rem;">⚖️</div>
+        <h4>Obésité & sédentarité</h4>
+        <div class="risk-bar-label"><span>Responsabilité relative</span><span>Modérée</span></div>
+        <div class="progress-bar"><div class="progress-fill" data-width="50%" style="width:0%"></div></div>
+        <p style="font-size:0.85rem;">Liés aux cancers du sein (post-ménopause), de l'endomètre, du côlon, du rein et d'autres.</p>
+        <span class="se-tag frequent">Modifiable</span>
+      </div>
+
+      <div class="risk-factor reveal">
+        <div style="font-size:2rem;">☀️</div>
+        <h4>Rayonnements UV</h4>
+        <div class="risk-bar-label"><span>Responsabilité relative</span><span>Modérée</span></div>
+        <div class="progress-bar"><div class="progress-fill" data-width="55%" style="width:0%"></div></div>
+        <p style="font-size:0.85rem;">Soleil et cabines UV favorisent le mélanome et les carcinomes cutanés. Protection solaire efficace.</p>
+        <span class="se-tag frequent">Modifiable</span>
+      </div>
+
+      <div class="risk-factor reveal">
+        <div style="font-size:2rem;">🦠</div>
+        <h4>Infections virales</h4>
+        <div class="risk-bar-label"><span>Responsabilité relative</span><span>Variable</span></div>
+        <div class="progress-bar"><div class="progress-fill" data-width="40%" style="width:0%"></div></div>
+        <p style="font-size:0.85rem;">HPV (col de l'utérus, ORL), hépatites B et C (foie), EBV (lymphomes). Vaccins disponibles contre HPV et hépatite B.</p>
+        <span class="se-tag variable">Partiellement évitable</span>
+      </div>
+
+      <div class="risk-factor reveal">
+        <div style="font-size:2rem;">🧬</div>
+        <h4>Prédisposition génétique</h4>
+        <div class="risk-bar-label"><span>Responsabilité relative</span><span>Variable</span></div>
+        <div class="progress-bar"><div class="progress-fill" data-width="20%" style="width:0%"></div></div>
+        <p style="font-size:0.85rem;">5 à 10% des cancers. Mutations BRCA, Lynch, etc. Une consultation d'oncogénétique peut être proposée.</p>
+        <span class="se-tag rare">Non modifiable</span>
+      </div>
+
+      <div class="risk-factor reveal">
+        <div style="font-size:2rem;">👴</div>
+        <h4>Âge</h4>
+        <div class="risk-bar-label"><span>Responsabilité relative</span><span>Élevée</span></div>
+        <div class="progress-bar"><div class="progress-fill" data-width="75%" style="width:0%"></div></div>
+        <p style="font-size:0.85rem;">Le risque augmente avec l'âge car les mutations s'accumulent. La majorité des cancers survient après 50 ans.</p>
+        <span class="se-tag rare">Non modifiable</span>
+      </div>
+
+      <div class="risk-factor reveal">
+        <div style="font-size:2rem;">🏭</div>
+        <h4>Expositions professionnelles</h4>
+        <div class="risk-bar-label"><span>Responsabilité relative</span><span>Variable</span></div>
+        <div class="progress-bar"><div class="progress-fill" data-width="30%" style="width:0%"></div></div>
+        <p style="font-size:0.85rem;">Amiante, benzène, solvants, radon, poussières de bois selon les métiers. Cancers reconnus en maladie professionnelle.</p>
+        <span class="se-tag variable">Partiellement évitable</span>
+      </div>
+
+      <div class="risk-factor reveal">
+        <div style="font-size:2rem;">🍽️</div>
+        <h4>Alimentation</h4>
+        <div class="risk-bar-label"><span>Responsabilité relative</span><span>Modérée</span></div>
+        <div class="progress-bar"><div class="progress-fill" data-width="35%" style="width:0%"></div></div>
+        <p style="font-size:0.85rem;">Viandes rouges et transformées, charcuteries en excès augmentent le risque colorectal. Les fibres et les légumes protègent.</p>
+        <span class="se-tag frequent">Modifiable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PARCOURS -->
+<section class="section" id="parcours">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Organisation des soins</span>
+      <h2>Le parcours du patient en oncologie</h2>
+    </div>
+    <div style="max-width:680px; margin:0 auto;" class="reveal">
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>Symptômes, dépistage ou découverte fortuite</h4>
+          <p>Signe clinique, mammographie de dépistage, coloscopie, anomalie sur un scanner fait pour une autre raison…</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Bilan diagnostique</h4>
+          <p>Examen clinique, imagerie (scanner, IRM, PET-scan), endoscopie selon l'organe concerné.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Confirmation histologique</h4>
+          <p>La biopsie ou la pièce opératoire permet au pathologiste de confirmer le diagnostic et de caractériser précisément le cancer.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Bilan d'extension et analyses moléculaires</h4>
+          <p>Recherche de métastases, étude des biomarqueurs (HER2, EGFR, PD-L1, MSI, BRAF…) pour personnaliser le traitement.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Réunion de concertation pluridisciplinaire (RCP)</h4>
+          <p>Chirurgiens, oncologues médicaux, radiothérapeutes, radiologues et pathologistes discutent ensemble de votre dossier.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Consultation d'annonce et proposition de traitement</h4>
+          <p>Le médecin vous explique la proposition thérapeutique issue de la RCP et vous remet un Programme Personnalisé de Soins (PPS).</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Traitement</h4>
+          <p>Chirurgie, radiothérapie, chimiothérapie, immunothérapie, thérapies ciblées — souvent en association et en séquence.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Surveillance, soins de support, réhabilitation</h4>
+          <p>Suivi régulier pour détecter une récidive ou des effets secondaires tardifs. Accompagnement psychologique, social, retour à l'emploi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:1.5rem; margin-top:0;">
+      <p><a href="../index.html" style="color:rgba(255,255,255,0.5);">← Retour à l'accueil</a></p>
+      <p style="font-size:0.8rem; color:rgba(255,255,255,0.4);">Ce site ne remplace pas une consultation médicale. © 2025 OncoInfo</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OncoInfo — Comprendre le cancer et ses traitements</title>
+  <meta name="description" content="Site pédagogique en oncologie, destiné aux patients et aux proches. Explications claires sur les cancers, traitements, radiothérapie et effets secondaires.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── Search overlay ── */
+    .search-wrapper {
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto 1rem;
+    }
+    .search-results {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0; right: 0;
+      background: var(--warm-white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      overflow: hidden;
+    }
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      color: var(--gray-800);
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--gray-100);
+      transition: background var(--transition);
+    }
+    .search-result-item:last-child { border-bottom: none; }
+    .search-result-item:hover { background: var(--cream); color: var(--navy); }
+    .search-no-result { padding: 1rem 1.25rem; font-size: 0.88rem; color: var(--gray-400); }
+
+    /* ── Cancers grid ── */
+    .cancer-chip {
+      background: var(--warm-white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      color: var(--gray-800);
+    }
+    .cancer-chip:hover {
+      border-color: var(--sky);
+      box-shadow: var(--shadow);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+    .cancer-chip .emoji { font-size: 1.4rem; }
+    .cancer-chip span { font-weight: 600; font-size: 0.92rem; }
+
+    /* ── Mission strip ── */
+    .mission-strip {
+      background: linear-gradient(135deg, var(--navy), #1A3A64);
+      color: white;
+      padding: 4rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .mission-strip::before {
+      content: '';
+      position: absolute;
+      right: -10%;
+      top: -30%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .mission-grid h2 { color: white; }
+    .mission-grid .lead { color: rgba(255,255,255,0.75); }
+    .mission-points { list-style: none; margin-top: 1.5rem; }
+    .mission-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .mission-points li::before {
+      content: '✓';
+      width: 22px;
+      height: 22px;
+      background: var(--teal);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+    @media (max-width: 700px) {
+      .mission-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ NAV -->
+<nav class="nav" id="main-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-mark">O+</div>
+        OncoInfo
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Accueil</a></li>
+        <li><a href="pages/comprendre-cancer.html">Comprendre</a></li>
+        <li><a href="pages/traitements.html">Traitements</a></li>
+        <li><a href="pages/radiotherapie.html">Radiothérapie</a></li>
+        <li><a href="pages/effets-secondaires.html">Effets secondaires</a></li>
+        <li><a href="pages/faq.html">FAQ</a></li>
+        <li><a href="pages/a-propos.html">À propos</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-dark-toggle" title="Mode sombre">🌙</button>
+        <button class="nav-burger" id="nav-burger" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════ HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Text -->
+      <div class="hero-text">
+        <div class="hero-eyebrow animate-fadeup">
+          <div class="hero-eyebrow-line"></div>
+          <span>Information médicale de confiance</span>
+        </div>
+
+        <h1 class="animate-fadeup delay-1">
+          Comprendre le cancer<br>pour mieux <em>l'affronter</em>
+        </h1>
+
+        <p class="lead animate-fadeup delay-2">
+          Un site pédagogique créé par un oncologue-radiothérapeute pour vous accompagner avec des explications claires, humaines et scientifiquement rigoureuses.
+        </p>
+
+        <!-- Search -->
+        <div class="search-wrapper animate-fadeup delay-3">
+          <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" class="search-input" placeholder="Rechercher : radiothérapie, sein, immunothérapie…">
+          </div>
+          <div class="search-results"></div>
+        </div>
+
+        <div class="hero-ctas animate-fadeup delay-4">
+          <a href="pages/comprendre-cancer.html" class="btn btn-primary">Comprendre le cancer →</a>
+          <a href="pages/traitements.html" class="btn btn-outline">Les traitements</a>
+        </div>
+
+        <div class="hero-stats animate-fadeup delay-5">
+          <div class="hero-stat">
+            <strong><span data-count="10" data-suffix="">10</span></strong>
+            <span>cancers couverts</span>
+          </div>
+          <div class="hero-stat">
+            <strong><span data-count="6" data-suffix="">6</span></strong>
+            <span>traitements expliqués</span>
+          </div>
+          <div class="hero-stat">
+            <strong>RCP</strong>
+            <span>approche multidisciplinaire</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual: DNA Canvas -->
+      <div class="hero-visual animate-fadeup delay-2">
+        <canvas id="dna-canvas" style="width:100%; height:480px; display:block;"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ QUICK ACCESS -->
+<div class="quick-access">
+  <div class="container">
+    <div class="quick-access-inner">
+      <span style="color:rgba(255,255,255,0.5); font-size:0.8rem; margin-right:0.5rem;">Accès rapide :</span>
+      <a href="pages/radiotherapie.html" class="quick-chip">☢️ Radiothérapie</a>
+      <a href="pages/effets-secondaires.html" class="quick-chip">💊 Effets secondaires</a>
+      <a href="pages/faq.html" class="quick-chip">❓ FAQ</a>
+      <a href="pages/traitements.html" class="quick-chip">🔬 Immunothérapie</a>
+      <a href="pages/comprendre-cancer.html" class="quick-chip">🧬 Mécanismes</a>
+      <a href="pages/a-propos.html" class="quick-chip">👨‍⚕️ Le médecin</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ SECTIONS PRINCIPALES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Nos thématiques</span>
+      <h2>Tout ce que vous devez savoir</h2>
+      <p class="lead">Quatre grandes rubriques pour vous orienter, comprendre et poser les bonnes questions à votre équipe médicale.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Comprendre -->
+      <a href="pages/comprendre-cancer.html" class="card reveal" style="text-decoration:none; display:block;">
+        <div class="card-icon teal">🧬</div>
+        <h3>Comprendre le cancer</h3>
+        <p>Cellule, ADN, mutations, métastases : les mécanismes expliqués simplement. Facteurs de risque et comment un cancer se développe.</p>
+        <p style="color:var(--sky); font-weight:600; font-size:0.9rem; margin-top:1rem;">Lire la section →</p>
+      </a>
+
+      <!-- Traitements -->
+      <a href="pages/traitements.html" class="card reveal" style="text-decoration:none; display:block;">
+        <div class="card-icon blue">💉</div>
+        <h3>Les traitements anticancéreux</h3>
+        <p>Chirurgie, chimiothérapie, immunothérapie, thérapies ciblées, hormonothérapie. Principes, indications et idées reçues.</p>
+        <p style="color:var(--sky); font-weight:600; font-size:0.9rem; margin-top:1rem;">Lire la section →</p>
+      </a>
+
+      <!-- Radiothérapie -->
+      <a href="pages/radiotherapie.html" class="card reveal" style="text-decoration:none; display:block;">
+        <div class="card-icon gold">⚡</div>
+        <h3>La radiothérapie en détail</h3>
+        <p>Accélérateur linéaire, dosimétrie, scanner de repérage, stéréotaxie, protonthérapie. Le parcours d'un patient expliqué étape par étape.</p>
+        <p style="color:var(--sky); font-weight:600; font-size:0.9rem; margin-top:1rem;">Lire la section →</p>
+      </a>
+
+      <!-- Effets secondaires -->
+      <a href="pages/effets-secondaires.html" class="card reveal" style="text-decoration:none; display:block;">
+        <div class="card-icon red">🩺</div>
+        <h3>Effets secondaires</h3>
+        <p>Fatigue, nausées, mucite, neuropathie, alopécie, toxicités immunologiques. Comprendre pourquoi ils surviennent et comment les gérer.</p>
+        <p style="color:var(--sky); font-weight:600; font-size:0.9rem; margin-top:1rem;">Lire la section →</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ CANCERS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Par localisation</span>
+      <h2>Les 10 cancers les plus fréquents</h2>
+      <p class="lead">Fiches détaillées : facteurs de risque, symptômes, bilan, traitements et surveillance pour chaque localisation.</p>
+    </div>
+
+    <div class="grid-4" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+      <a href="pages/cancer-sein.html" class="cancer-chip reveal"><span class="emoji">🩷</span><span>Sein</span></a>
+      <a href="pages/cancer-prostate.html" class="cancer-chip reveal"><span class="emoji">🔵</span><span>Prostate</span></a>
+      <a href="pages/cancer-colorectal.html" class="cancer-chip reveal"><span class="emoji">🟤</span><span>Colorectal</span></a>
+      <a href="pages/cancer-poumon.html" class="cancer-chip reveal"><span class="emoji">🫁</span><span>Poumon</span></a>
+      <a href="pages/comprendre-cancer.html" class="cancer-chip reveal"><span class="emoji">🫐</span><span>Vessie</span></a>
+      <a href="pages/comprendre-cancer.html" class="cancer-chip reveal"><span class="emoji">🟧</span><span>Rein</span></a>
+      <a href="pages/comprendre-cancer.html" class="cancer-chip reveal"><span class="emoji">🟡</span><span>Pancréas</span></a>
+      <a href="pages/comprendre-cancer.html" class="cancer-chip reveal"><span class="emoji">🌑</span><span>Mélanome</span></a>
+      <a href="pages/comprendre-cancer.html" class="cancer-chip reveal"><span class="emoji">🦋</span><span>Thyroïde</span></a>
+      <a href="pages/comprendre-cancer.html" class="cancer-chip reveal"><span class="emoji">🔴</span><span>Endomètre</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ MISSION STRIP -->
+<div class="mission-strip">
+  <div class="container">
+    <div class="mission-grid">
+      <div class="reveal">
+        <span class="section-tag" style="background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.9);">Notre mission</span>
+        <h2 style="margin-top:1rem;">Un site créé par un médecin, pour les patients</h2>
+        <p class="lead">Parce que comprendre sa maladie et ses traitements est un droit fondamental de chaque patient.</p>
+        <ul class="mission-points">
+          <li>Informations validées par un oncologue-radiothérapeute praticien</li>
+          <li>Contenu régulièrement mis à jour selon les recommandations</li>
+          <li>Langage accessible sans sacrifier la rigueur scientifique</li>
+          <li>Aucun lien commercial, aucune publicité</li>
+          <li>Respect de votre vie privée</li>
+        </ul>
+        <a href="pages/a-propos.html" class="btn btn-outline" style="margin-top:1.5rem; border-color:rgba(255,255,255,0.3); color:white;">En savoir plus sur le médecin →</a>
+      </div>
+      <div class="reveal" style="display:grid; gap:1rem;">
+        <div class="stat-card reveal" style="background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.1);">
+          <div class="stat-number" style="-webkit-text-fill-color:white; background:none; color:white;"><span data-count="400000" data-suffix="">400 000</span></div>
+          <p style="color:rgba(255,255,255,0.6); font-size:0.85rem;">nouveaux cas de cancer en France chaque année</p>
+        </div>
+        <div class="stat-card reveal" style="background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.1);">
+          <div class="stat-number" style="-webkit-text-fill-color:white; background:none; color:white;">3,8 M</div>
+          <p style="color:rgba(255,255,255,0.6); font-size:0.85rem;">personnes vivent avec un cancer en France</p>
+        </div>
+        <div class="stat-card reveal" style="background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.1);">
+          <div class="stat-number" style="-webkit-text-fill-color:white; background:none; color:white;">+</div>
+          <p style="color:rgba(255,255,255,0.6); font-size:0.85rem;">de 60% des patients guérissent avec les traitements modernes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ FAQ PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Questions fréquentes</span>
+      <h2>Ce que se demandent les patients</h2>
+    </div>
+
+    <div style="max-width:780px; margin:0 auto;" class="accordion-group">
+
+      <div class="accordion-item reveal">
+        <button class="accordion-trigger">
+          <span>La radiothérapie rend-elle radioactif·ve ?</span>
+          <div class="accordion-icon">+</div>
+        </button>
+        <div class="accordion-content">
+          <p>Non. La radiothérapie externe utilise des rayons qui traversent le corps sans y déposer de substance radioactive. Vous ne représentez aucun danger pour vos proches pendant ou après les séances. Seule la curiethérapie implique une source radioactive placée temporairement, avec des précautions spécifiques limitées dans le temps.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item reveal">
+        <button class="accordion-trigger">
+          <span>Le cancer est-il toujours héréditaire ?</span>
+          <div class="accordion-icon">+</div>
+        </button>
+        <div class="accordion-content">
+          <p>Non. Seulement 5 à 10 % des cancers sont liés à une prédisposition génétique familiale. La grande majorité résulte d'une accumulation d'anomalies de l'ADN au cours de la vie, sous l'effet de facteurs environnementaux, du vieillissement ou de la "malchance biologique". Une consultation d'oncogénétique peut être proposée si votre situation l'indique.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item reveal">
+        <button class="accordion-trigger">
+          <span>Peut-on travailler pendant les traitements ?</span>
+          <div class="accordion-icon">+</div>
+        </button>
+        <div class="accordion-content">
+          <p>C'est possible pour certains patients selon le traitement et le type de travail. Certains continuent à travailler pendant la radiothérapie, d'autres préfèrent ou doivent s'arrêter. L'équipe soignante, l'assistante sociale et le médecin du travail peuvent vous aider à trouver la solution la mieux adaptée à votre situation.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item reveal">
+        <button class="accordion-trigger">
+          <span>La chimiothérapie fait-elle toujours perdre les cheveux ?</span>
+          <div class="accordion-icon">+</div>
+        </button>
+        <div class="accordion-content">
+          <p>Non, pas toutes les chimiothérapies provoquent une alopécie (chute des cheveux). Cela dépend fortement des molécules utilisées. Certaines comme les taxanes et les anthracyclines la provoquent fréquemment. D'autres molécules n'en causent pas ou peu. Le casque réfrigérant peut dans certains cas limiter la chute. L'oncologue peut vous informer du risque avec votre traitement spécifique.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center" style="margin-top:2.5rem;">
+      <a href="pages/faq.html" class="btn btn-outline">Voir toutes les questions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ DISCLAIMER -->
+<div class="section section-alt">
+  <div class="container">
+    <div class="disclaimer reveal">
+      ⚕️ <strong>Avertissement important :</strong> Ce site fournit une information générale à des fins pédagogiques. Il ne remplace en aucun cas une consultation médicale, un avis spécialisé ni les décisions de votre équipe soignante. Chaque situation est unique. En cas de doute ou d'urgence, contactez votre médecin ou le 15.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+          <div class="logo-mark">O+</div>
+          <h3 style="margin:0;">OncoInfo</h3>
+        </div>
+        <p>Site d'information en oncologie, créé et maintenu par un médecin oncologue-radiothérapeute français. Contenu pédagogique, sans publicité, sans conflit d'intérêt.</p>
+        <p style="margin-top:1rem; font-size:0.8rem; color:rgba(255,255,255,0.3);">Ce site ne remplace pas une consultation médicale.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Comprendre</h4>
+        <ul>
+          <li><a href="pages/comprendre-cancer.html">Qu'est-ce qu'un cancer ?</a></li>
+          <li><a href="pages/comprendre-cancer.html#causes">Causes et facteurs de risque</a></li>
+          <li><a href="pages/comprendre-cancer.html#stades">Stades et classification</a></li>
+          <li><a href="pages/comprendre-cancer.html#parcours">Parcours de soins</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Traitements</h4>
+        <ul>
+          <li><a href="pages/traitements.html">Vue d'ensemble</a></li>
+          <li><a href="pages/radiotherapie.html">Radiothérapie</a></li>
+          <li><a href="pages/traitements.html#chimio">Chimiothérapie</a></li>
+          <li><a href="pages/traitements.html#immuno">Immunothérapie</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="pages/effets-secondaires.html">Effets secondaires</a></li>
+          <li><a href="pages/faq.html">FAQ</a></li>
+          <li><a href="pages/a-propos.html">À propos</a></li>
+          <li><a href="https://www.e-cancer.fr" target="_blank" rel="noopener">INCa ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 OncoInfo — Information médicale libre et indépendante</p>
+      <p>Créé avec ❤️ pour les patients et leurs proches</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

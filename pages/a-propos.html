@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos — OncoInfo</title>
+  <meta name="description" content="OncoInfo, site d'information en oncologie créé par un médecin oncologue-radiothérapeute français passionné par la pédagogie médicale.">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .about-hero {
+      background: var(--cream);
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-bottom: 3rem;
+    }
+    .doctor-avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      flex-shrink: 0;
+    }
+    .about-hero h2 { font-size: 2rem; margin-bottom: 0.25rem; }
+    .doctor-title {
+      font-size: 1rem;
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .values-card {
+      background: var(--warm-white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border-left: 4px solid var(--sky);
+    }
+    .source-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--warm-white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      margin-bottom: 0.75rem;
+      transition: all var(--transition);
+    }
+    .source-item:hover { border-color: var(--sky); box-shadow: var(--shadow-sm); }
+    .source-item a { font-weight: 600; color: var(--navy); font-size: 0.95rem; }
+    .source-item p { font-size: 0.82rem; color: var(--gray-400); margin: 0; }
+    @media(max-width:600px) {
+      .about-hero { grid-template-columns: 1fr; text-align:center; }
+      .doctor-avatar { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="main-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo"><div class="logo-mark">O+</div>OncoInfo</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="comprendre-cancer.html">Comprendre</a></li>
+        <li><a href="traitements.html">Traitements</a></li>
+        <li><a href="radiotherapie.html">Radiothérapie</a></li>
+        <li><a href="effets-secondaires.html">Effets secondaires</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="a-propos.html" class="active">À propos</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-dark-toggle">🌙</button>
+        <button class="nav-burger" id="nav-burger">☰</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Accueil</a><span>/</span><span>À propos</span></div>
+    <span class="section-tag">Le médecin derrière ce site</span>
+    <h1>À propos d'OncoInfo</h1>
+    <p class="lead">Un projet né d'une conviction : l'information médicale de qualité est un droit fondamental pour chaque patient.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container" style="max-width:860px;">
+
+    <!-- Doctor card -->
+    <div class="about-hero reveal">
+      <div class="doctor-avatar">👨‍⚕️</div>
+      <div>
+        <div class="section-tag" style="margin-bottom:0.75rem;">Médecin fondateur</div>
+        <h2>Oncologue médical & Radiothérapeute</h2>
+        <p class="doctor-title">Spécialiste en oncologie médicale et radiothérapie</p>
+        <p>Médecin spécialiste en oncologie médicale et radiothérapie, j'exerce au sein d'un service hospitalier universitaire français. Chaque jour, je rencontre des patients qui ont besoin d'explications claires, sans jargon excessif, pour comprendre leur maladie et participer activement aux décisions thérapeutiques les concernant.</p>
+        <p>J'ai créé OncoInfo parce que la consultation médicale est courte, les questions sont nombreuses, et l'accès à une information fiable, indépendante et humaine fait souvent défaut. Ce site n'a aucune vocation commerciale.</p>
+      </div>
+    </div>
+
+    <!-- Mission -->
+    <div class="grid-2 reveal" style="margin-bottom:3rem;">
+      <div class="values-card">
+        <h4>🎯 La mission</h4>
+        <p>Offrir aux patients et à leurs proches une information médicale fiable, compréhensible et régulièrement mise à jour, sans publicité ni conflit d'intérêt.</p>
+        <p>Expliquer, pas convaincre. Informer, pas rassurer à tort.</p>
+      </div>
+      <div class="values-card" style="border-left-color:var(--teal);">
+        <h4>🤝 L'approche</h4>
+        <p>Chaque page est rédigée avec le même soin que j'apporterais à une consultation. La rigueur scientifique et l'accessibilité ne sont pas contradictoires.</p>
+        <p>Ce site s'adresse à tous, des patients sans formation médicale aux proches aidants.</p>
+      </div>
+    </div>
+
+    <!-- Engagements -->
+    <div class="card reveal" style="margin-bottom:3rem;">
+      <h3>Nos engagements</h3>
+      <div class="feature-strip">
+        <div class="feature-strip-icon">✅</div>
+        <div><h4>Contenu médicalement validé</h4><p>Toutes les informations sont rédigées ou relues par un médecin spécialiste en oncologie, selon les recommandations françaises (INCa, HAS) et européennes (ESMO).</p></div>
+      </div>
+      <div class="feature-strip">
+        <div class="feature-strip-icon">🔄</div>
+        <div><h4>Mise à jour régulière</h4><p>L'oncologie évolue rapidement. Le contenu est révisé pour refléter les avancées thérapeutiques et les nouvelles recommandations.</p></div>
+      </div>
+      <div class="feature-strip">
+        <div class="feature-strip-icon">🚫</div>
+        <div><h4>Aucune publicité, aucun lien commercial</h4><p>Ce site n'est pas financé par des laboratoires pharmaceutiques. Aucun contenu n'est sponsorisé. Aucune donnée personnelle n'est vendue.</p></div>
+      </div>
+      <div class="feature-strip">
+        <div class="feature-strip-icon">⚕️</div>
+        <div><h4>Respect du rôle du médecin</h4><p>Ce site ne remplace pas votre médecin. Il vous aide à mieux comprendre pour mieux dialoguer avec votre équipe soignante.</p></div>
+      </div>
+      <div class="feature-strip">
+        <div class="feature-strip-icon">🔒</div>
+        <div><h4>Respect de la vie privée</h4><p>Aucun formulaire, aucun suivi publicitaire, aucune collecte de données médicales personnelles.</p></div>
+      </div>
+    </div>
+
+    <!-- Sources -->
+    <div class="reveal" style="margin-bottom:3rem;">
+      <h3 style="margin-bottom:1.5rem;">Nos sources de référence</h3>
+
+      <div class="source-item">
+        <div class="feature-strip-icon" style="background:#E8F2FB;">🇫🇷</div>
+        <div>
+          <a href="https://www.e-cancer.fr" target="_blank" rel="noopener">Institut National du Cancer (INCa) ↗</a>
+          <p>Référence nationale française, recommandations, statistiques, information patient</p>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <div class="feature-strip-icon" style="background:#E8F2FB;">🏥</div>
+        <div>
+          <a href="https://www.has-sante.fr" target="_blank" rel="noopener">Haute Autorité de Santé (HAS) ↗</a>
+          <p>Recommandations de bonnes pratiques, guides médecin et patient</p>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <div class="feature-strip-icon" style="background:var(--teal-light);">🌍</div>
+        <div>
+          <a href="https://www.esmo.org/guidelines/patient-guides" target="_blank" rel="noopener">ESMO — Guides patients ↗</a>
+          <p>European Society for Medical Oncology — guides pour les patients en anglais et plusieurs langues</p>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <div class="feature-strip-icon" style="background:#FDF3E0;">🌐</div>
+        <div>
+          <a href="https://www.cancer.gov/about-cancer/understanding" target="_blank" rel="noopener">National Cancer Institute (NCI) ↗</a>
+          <p>Institut américain de référence internationale, information patient de qualité</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclaimer légal -->
+    <div class="warning-box reveal">
+      <div class="info-box-icon">⚖️</div>
+      <p><strong>Avertissement légal :</strong> Ce site est à usage exclusivement informatif et pédagogique. Il ne constitue pas un avis médical personnalisé. Toute décision médicale doit être prise en concertation avec votre médecin ou votre équipe soignante qui connaît votre situation particulière. En cas d'urgence médicale, appelez le 15 (SAMU).</p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:1.5rem; margin-top:0;">
+      <p><a href="../index.html" style="color:rgba(255,255,255,0.5);">← Retour à l'accueil</a></p>
+      <p style="font-size:0.8rem; color:rgba(255,255,255,0.4);">© 2025 OncoInfo — Information médicale libre et indépendante</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

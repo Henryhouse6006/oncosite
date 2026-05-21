@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La radiothérapie expliquée — OncoInfo</title>
+  <meta name="description" content="Comprendre la radiothérapie : accélérateur linéaire, dosimétrie, scanner de repérage, stéréotaxie, protonthérapie, effets selon les zones.">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* ── LINAC SVG visual ── */
+    .linac-visual {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+    /* ── dose colormap ── */
+    .dose-bar {
+      height: 20px;
+      background: linear-gradient(to right, #2D7DD2, #0E9E8B, #C9952A, #D64045);
+      border-radius: 100px;
+      margin: 0.5rem 0;
+    }
+    .dose-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--gray-400);
+    }
+    /* ── Journey Steps ── */
+    .journey-card {
+      background: var(--warm-white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .journey-card::before {
+      content: attr(data-step);
+      position: absolute;
+      top: -0.5rem;
+      right: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--gray-100);
+      line-height: 1;
+    }
+    .journey-card h4 { color: var(--navy); }
+    /* ── Technique cards ── */
+    .technique-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--sky), var(--teal));
+      color: white;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      margin-bottom: 0.75rem;
+    }
+    /* ── Proton animation ── */
+    .proton-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .proton-box {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .proton-box h4 { font-size: 1rem; margin-bottom:0.75rem; color: var(--navy); }
+    @media(max-width:600px) { .proton-comparison { grid-template-columns: 1fr; } }
+    /* ── Side effects by zone ── */
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .zone-card {
+      background: var(--warm-white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      border-top: 3px solid var(--sky);
+    }
+    .zone-card h5 { font-size: 0.95rem; color: var(--navy); margin-bottom: 0.5rem; }
+    .zone-card ul { list-style: none; padding: 0; }
+    .zone-card ul li { font-size: 0.83rem; color: var(--gray-600); margin-bottom: 0.3rem; padding-left: 1rem; position: relative; }
+    .zone-card ul li::before { content: '›'; position: absolute; left: 0; color: var(--sky); }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="main-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-mark">O+</div>
+        OncoInfo
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="comprendre-cancer.html">Comprendre</a></li>
+        <li><a href="traitements.html">Traitements</a></li>
+        <li><a href="radiotherapie.html" class="active">Radiothérapie</a></li>
+        <li><a href="effets-secondaires.html">Effets secondaires</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-dark-toggle">🌙</button>
+        <button class="nav-burger" id="nav-burger">☰</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Accueil</a><span>/</span><a href="traitements.html">Traitements</a><span>/</span><span>Radiothérapie</span>
+    </div>
+    <span class="section-tag">Section spéciale</span>
+    <h1>La radiothérapie moderne</h1>
+    <p class="lead">Des rayonnements de haute précision pour détruire les cellules tumorales tout en protégeant les tissus sains. Un traitement en constante évolution.</p>
+  </div>
+</div>
+
+<!-- ════ PRINCIPES PHYSIQUES -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="gap:4rem; align-items:center;">
+      <div class="reveal">
+        <span class="section-tag">Biophysique</span>
+        <h2>Comment les rayons détruisent-ils les cellules ?</h2>
+        <p>La radiothérapie utilise des <strong>rayonnements ionisants</strong> — le plus souvent des rayons X de haute énergie — pour endommager l'ADN des cellules tumorales. Les rayons brisent les liaisons chimiques de la double hélice d'ADN.</p>
+        <p>Les cellules ne peuvent plus se diviser et meurent. Les cellules saines, elles, ont de meilleures capacités de réparation et récupèrent entre les séances.</p>
+        <div class="feature-strip">
+          <div class="feature-strip-icon">🧬</div>
+          <div><h4>Cassures simple et double brin</h4><p>La cassure double brin de l'ADN est létale pour la cellule si elle n'est pas réparée.</p></div>
+        </div>
+        <div class="feature-strip">
+          <div class="feature-strip-icon">🔄</div>
+          <div><h4>Fractionnement</h4><p>Diviser la dose en plusieurs séances exploite la différence de réparation entre tissu sain et tumoral.</p></div>
+        </div>
+        <div class="feature-strip">
+          <div class="feature-strip-icon">💧</div>
+          <div><h4>Effet de l'oxygène</h4><p>L'oxygène amplifie les dommages radiques. Des tumeurs hypoxiques peuvent être plus radiorésistantes.</p></div>
+        </div>
+      </div>
+      <div class="linac-visual reveal">
+        <!-- SVG Accélérateur linéaire stylisé -->
+        <svg viewBox="0 0 380 320" width="100%">
+          <!-- Bras rotatif de l'accélérateur -->
+          <g transform="translate(190,160)">
+            <!-- Corps de l'accélérateur -->
+            <rect x="-90" y="-35" width="180" height="70" rx="12" fill="#1A4A7A" opacity="0.9"/>
+            <rect x="-70" y="-20" width="140" height="40" rx="8" fill="#2D7DD2" opacity="0.6"/>
+            <!-- Collimateur multi-lames -->
+            <rect x="-40" y="35" width="80" height="18" rx="4" fill="#0B1F3A"/>
+            <!-- Lamelles -->
+            <line x1="-30" y1="35" x2="-30" y2="53" stroke="#2D7DD2" stroke-width="1.5"/>
+            <line x1="-20" y1="35" x2="-20" y2="53" stroke="#2D7DD2" stroke-width="1.5"/>
+            <line x1="-10" y1="35" x2="-10" y2="53" stroke="#2D7DD2" stroke-width="1.5"/>
+            <line x1="0" y1="35" x2="0" y2="53" stroke="#2D7DD2" stroke-width="1.5"/>
+            <line x1="10" y1="35" x2="10" y2="53" stroke="#2D7DD2" stroke-width="1.5"/>
+            <line x1="20" y1="35" x2="20" y2="53" stroke="#2D7DD2" stroke-width="1.5"/>
+            <line x1="30" y1="35" x2="30" y2="53" stroke="#2D7DD2" stroke-width="1.5"/>
+            <!-- Faisceau -->
+            <path d="M-25,53 L-60,150 M25,53 L60,150" stroke="#0E9E8B" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/>
+            <path d="M-15,53 L-35,150 M15,53 L35,150" stroke="#0E9E8B" stroke-width="2" stroke-dasharray="3,2" opacity="0.9"/>
+            <!-- Point isocentre -->
+            <circle cx="0" cy="130" r="8" fill="rgba(14,158,139,0.3)" stroke="#0E9E8B" stroke-width="2"/>
+            <circle cx="0" cy="130" r="3" fill="#0E9E8B"/>
+            <!-- Anneau isocentrique -->
+            <circle cx="0" cy="130" r="35" fill="none" stroke="rgba(45,125,210,0.2)" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <!-- Patient (représenté) -->
+            <rect x="-55" y="142" width="110" height="22" rx="11" fill="#E8F2FB" stroke="#2D7DD2" stroke-width="1.5"/>
+            <text x="0" y="157" text-anchor="middle" font-size="9" fill="#1A4A7A" font-family="serif">Table de traitement</text>
+          </g>
+          <!-- Labels -->
+          <text x="20" y="100" font-size="10" fill="#9E9B93" font-family="serif">Accélérateur linéaire</text>
+          <text x="250" y="200" font-size="10" fill="#0E9E8B" font-family="serif">Faisceau de rayons X</text>
+          <text x="155" y="305" font-size="10" fill="#9E9B93" font-family="serif">Isocentre (cible)</text>
+        </svg>
+        <p style="font-size:0.82rem; color:var(--gray-400); margin-top:0.5rem;">Vue schématique d'un accélérateur linéaire médical</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PARCOURS PATIENT -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Étape par étape</span>
+      <h2>Le parcours d'un traitement par radiothérapie</h2>
+      <p class="lead">De la première consultation à la dernière séance, voici comment se déroule un traitement type.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="journey-card reveal" data-step="1">
+        <h4>Consultation d'oncologie radiothérapique</h4>
+        <p>Le radiothérapeute vous reçoit, examine votre dossier, vous explique l'indication, les objectifs et les effets secondaires attendus. Vous signez un consentement éclairé.</p>
+        <span class="se-tag variable">Durée : 30–60 min</span>
+      </div>
+
+      <div class="journey-card reveal" data-step="2">
+        <h4>Scanner de centrage (scanner de repérage)</h4>
+        <p>Un scanner dédié, dans la position exacte de traitement, délimite la tumeur et les organes à protéger. Des marques de repérage sont tracées sur la peau ou un masque.</p>
+        <span class="se-tag variable">Durée : 20–30 min</span>
+      </div>
+
+      <div class="journey-card reveal" data-step="3">
+        <h4>Masque de contention</h4>
+        <p>Pour les traitements ORL, cervicaux ou cérébraux, un masque thermoformé personnalisé immobilise précisément la tête et le cou à chaque séance pour une reproductibilité parfaite.</p>
+        <span class="se-tag rare">ORL, cerveau, rachis</span>
+      </div>
+
+      <div class="journey-card reveal" data-step="4">
+        <h4>Dosimétrie et planification</h4>
+        <p>Le physicien médical et le radiothérapeute élaborent le plan de traitement sur ordinateur : zones à irradier, doses à délivrer, angles des faisceaux, protection des organes sains.</p>
+        <span class="se-tag variable">Durée : quelques jours</span>
+      </div>
+
+      <div class="journey-card reveal" data-step="5">
+        <h4>Validation et contrôle qualité</h4>
+        <p>Le plan est vérifié avant la première séance. Des images de contrôle (CBCT) sont prises en début de traitement pour confirmer le positionnement.</p>
+        <span class="se-tag rare">Étape sécurité</span>
+      </div>
+
+      <div class="journey-card reveal" data-step="6">
+        <h4>Les séances de traitement</h4>
+        <p>Généralement 5 jours par semaine. Chaque séance dure 10 à 20 minutes, dont quelques minutes d'irradiation effective. L'accélérateur tourne autour de vous. Vous ne sentez rien.</p>
+        <span class="se-tag variable">1 à 8 semaines</span>
+      </div>
+    </div>
+
+    <div class="info-box reveal" style="max-width:780px; margin:2.5rem auto 0;">
+      <div class="info-box-icon">💡</div>
+      <p><strong>La radiothérapie est indolore.</strong> Vous ne voyez pas les rayons, ne les sentez pas, et ne devenez pas radioactif. Les effets secondaires apparaissent progressivement au fil des séances.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ DOSIMÉTRIE -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Précision</span>
+      <h2>La dosimétrie : sculpter la dose</h2>
+    </div>
+    <div class="grid-2" style="gap:4rem; align-items:center;">
+      <div class="reveal">
+        <p>La dosimétrie est l'art de délivrer la dose prescrite <strong>à la tumeur</strong> tout en protégeant au maximum les organes sains voisins. C'est une étape technique longue et sophistiquée.</p>
+        <h4 style="margin-top:1.5rem; margin-bottom:0.5rem;">La carte des doses (isodoses)</h4>
+        <div class="dose-bar"></div>
+        <div class="dose-labels"><span>Faible dose</span><span>Dose cible</span><span>Haute dose</span></div>
+        <p style="margin-top:1rem;">Le plan optimal maximise la dose dans la tumeur (ligne rouge) et la minimise dans les organes à risque (cœur, moelle épinière, parotides, rectum, vessie…).</p>
+      </div>
+      <div class="reveal">
+        <h4>Techniques modernes de précision</h4>
+        <div class="feature-strip">
+          <div class="feature-strip-icon">🎯</div>
+          <div><h4>RCMI (Radiothérapie conformationnelle avec modulation d'intensité)</h4><p>La technique standard pour la majorité des traitements. Plusieurs faisceaux d'intensités variables épousent précisément la forme de la tumeur.</p></div>
+        </div>
+        <div class="feature-strip">
+          <div class="feature-strip-icon">🌀</div>
+          <div><h4>VMAT / Arc-thérapie</h4><p>L'accélérateur tourne en continu autour du patient, distribuant la dose avec une grande précision et une durée de séance réduite.</p></div>
+        </div>
+        <div class="feature-strip">
+          <div class="feature-strip-icon">📷</div>
+          <div><h4>IGRT (guidée par imagerie)</h4><p>Un scanner 3D est réalisé avant chaque séance pour vérifier et corriger le positionnement en temps réel.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ STÉRÉOTAXIE -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Technique avancée</span>
+      <h2>La radiothérapie stéréotaxique</h2>
+    </div>
+    <div class="grid-2" style="gap:3rem;">
+      <div class="reveal">
+        <span class="technique-badge">SBRT / SABR</span>
+        <h3>Corps entier — SBRT</h3>
+        <p>La radiothérapie stéréotaxique corps entier (SBRT ou SABR) délivre des doses élevées en quelques séances seulement (1 à 8), avec une extrême précision. Elle est utilisée pour les tumeurs pulmonaires, vertébrales, hépatiques ou les métastases oligométastatiques.</p>
+        <p>La précision est telle qu'on peut traiter des zones très proches d'organes critiques tout en les protégeant.</p>
+        <div class="info-box">
+          <div class="info-box-icon">⭐</div>
+          <p>La SBRT peut offrir des taux de contrôle local excellents (> 90% à 2 ans pour les petits cancers pulmonaires) avec une tolérance remarquable.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="technique-badge">SRS / GammaKnife</span>
+        <h3>Crânienne — SRS</h3>
+        <p>La radiochirurgie stéréotaxique cérébrale délivre une dose en une seule séance avec une précision millimétrique. Idéale pour les métastases cérébrales, les méningiomes, les schwannomes vestibulaires.</p>
+        <p>Réalisée avec des appareils spécialisés (GammaKnife, CyberKnife, accélérateur standard équipé).</p>
+        <div class="info-box">
+          <div class="info-box-icon">🧠</div>
+          <p>Avantage majeur : traiter les métastases cérébrales sans irradier le cerveau entier, préservant les fonctions cognitives.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PROTONTHÉRAPIE -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Innovation</span>
+      <h2>Protonthérapie : la précision ultime</h2>
+    </div>
+    <div class="grid-2" style="gap:4rem; align-items:flex-start;">
+      <div class="reveal">
+        <p>Contrairement aux rayons X qui traversent les tissus au-delà de la cible, les <strong>protons</strong> déposent l'essentiel de leur énergie en un point précis — le <strong>pic de Bragg</strong> — puis s'arrêtent. Résultat : la dose après la tumeur est quasi nulle.</p>
+        <div class="proton-comparison">
+          <div class="proton-box">
+            <h4>Rayons X (photons)</h4>
+            <svg viewBox="0 0 140 80" width="100%">
+              <path d="M10,20 Q50,20 80,30 Q110,40 130,70" stroke="#2D7DD2" stroke-width="2.5" fill="none"/>
+              <text x="70" y="18" text-anchor="middle" font-size="9" fill="#9E9B93">Dose</text>
+              <line x1="60" y1="5" x2="60" y2="75" stroke="rgba(14,158,139,0.4)" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <text x="60" y="78" text-anchor="middle" font-size="8" fill="#0E9E8B">Cible</text>
+            </svg>
+            <p style="font-size:0.8rem; color:var(--gray-400);">La dose traverse la cible et irradie les tissus en aval</p>
+          </div>
+          <div class="proton-box">
+            <h4>Protons</h4>
+            <svg viewBox="0 0 140 80" width="100%">
+              <path d="M10,55 L45,50 Q55,48 60,30 Q63,15 65,20 Q67,40 120,75" stroke="#D64045" stroke-width="2.5" fill="none"/>
+              <text x="65" y="12" text-anchor="middle" font-size="9" fill="#D64045">Pic de Bragg</text>
+              <line x1="65" y1="5" x2="65" y2="75" stroke="rgba(14,158,139,0.4)" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <text x="65" y="78" text-anchor="middle" font-size="8" fill="#0E9E8B">Cible</text>
+            </svg>
+            <p style="font-size:0.8rem; color:var(--gray-400);">L'énergie se libère précisément dans la cible, quasi rien en aval</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h4>Indications privilégiées</h4>
+        <ul style="list-style:none; padding:0; margin-bottom:1.5rem;">
+          <li style="display:flex;gap:0.5rem;margin-bottom:0.75rem;font-size:0.9rem;"><span>🧒</span><span><strong>Cancers pédiatriques</strong> : protéger le cerveau et la moelle en développement</span></li>
+          <li style="display:flex;gap:0.5rem;margin-bottom:0.75rem;font-size:0.9rem;"><span>👁️</span><span><strong>Mélanomes de la choroïde</strong> : traiter l'œil avec précision</span></li>
+          <li style="display:flex;gap:0.5rem;margin-bottom:0.75rem;font-size:0.9rem;"><span>🦴</span><span><strong>Tumeurs de la base du crâne</strong> (chordomes, chondrosarcomes)</span></li>
+          <li style="display:flex;gap:0.5rem;margin-bottom:0.75rem;font-size:0.9rem;"><span>🫁</span><span><strong>Certains cancers thoraciques</strong> proches du cœur</span></li>
+          <li style="display:flex;gap:0.5rem;margin-bottom:0.75rem;font-size:0.9rem;"><span>♻️</span><span><strong>Ré-irradiation</strong> quand les contraintes de dose sont dépassées avec les photons</span></li>
+        </ul>
+        <div class="warning-box">
+          <div class="info-box-icon">ℹ️</div>
+          <p>La protonthérapie n'est pas systématiquement supérieure. Elle est indiquée dans des situations spécifiques. En France, elle est disponible dans quelques centres spécialisés.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ EFFETS SECONDAIRES PAR ZONE -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Effets secondaires</span>
+      <h2>Effets selon la zone irradiée</h2>
+      <p class="lead">Les effets dépendent de la zone traitée, des doses et de la sensibilité individuelle. La plupart sont prévisibles et gérables.</p>
+    </div>
+    <div class="zone-grid">
+      <div class="zone-card reveal">
+        <h5>🩷 Sein</h5>
+        <ul>
+          <li>Rougeur cutanée (radiodermite)</li>
+          <li>Fatigue</li>
+          <li>Gêne mammaire</li>
+          <li>Rarement : pneumopathie radique</li>
+        </ul>
+      </div>
+      <div class="zone-card reveal">
+        <h5>🔵 Prostate / Pelvis</h5>
+        <ul>
+          <li>Troubles urinaires (fréquence)</li>
+          <li>Rectite (selles fréquentes)</li>
+          <li>Fatigue</li>
+          <li>Troubles sexuels</li>
+        </ul>
+      </div>
+      <div class="zone-card reveal">
+        <h5>🗣️ Tête et cou (ORL)</h5>
+        <ul>
+          <li>Mucite (inflammation buccale)</li>
+          <li>Douleurs à la déglutition</li>
+          <li>Sécheresse buccale</li>
+          <li>Modifications du goût</li>
+        </ul>
+      </div>
+      <div class="zone-card reveal">
+        <h5>🫁 Thorax</h5>
+        <ul>
+          <li>Œsophagite (douleur)</li>
+          <li>Toux sèche</li>
+          <li>Fatigue</li>
+          <li>Pneumopathie radique (rare)</li>
+        </ul>
+      </div>
+      <div class="zone-card reveal">
+        <h5>🫀 Abdomen</h5>
+        <ul>
+          <li>Nausées</li>
+          <li>Diarrhée</li>
+          <li>Fatigue</li>
+          <li>Troubles digestifs</li>
+        </ul>
+      </div>
+      <div class="zone-card reveal">
+        <h5>🧠 Cerveau</h5>
+        <ul>
+          <li>Fatigue, somnolence</li>
+          <li>Alopécie temporaire locale</li>
+          <li>Céphalées</li>
+          <li>Rarement : œdème, troubles cognitifs</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box reveal" style="max-width:780px; margin:2.5rem auto 0;">
+      <div class="info-box-icon">💡</div>
+      <p>La plupart des effets <strong>aigus</strong> (pendant le traitement) disparaissent quelques semaines après la fin de la radiothérapie. Les effets <strong>tardifs</strong>, plus rares, peuvent apparaître des mois ou années après. Votre radiothérapeute vous en informera.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section" style="padding:2rem 0;">
+  <div class="container">
+    <div class="disclaimer">⚕️ Ce site fournit une information générale. Il ne remplace pas une consultation médicale ni les décisions de votre équipe soignante.</div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:1.5rem; margin-top:0;">
+      <p><a href="../index.html" style="color:rgba(255,255,255,0.5);">← Retour à l'accueil</a></p>
+      <p style="font-size:0.8rem; color:rgba(255,255,255,0.4);">© 2025 OncoInfo</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

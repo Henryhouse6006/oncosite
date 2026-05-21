@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Effets secondaires des traitements — OncoInfo</title>
+  <meta name="description" content="Comprendre et gérer les effets secondaires des traitements anticancéreux : fatigue, nausées, mucite, alopécie, neuropathie.">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .se-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .se-filter-btn {
+      background: var(--cream);
+      border: 1px solid var(--gray-200);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .se-filter-btn.active, .se-filter-btn:hover {
+      background: var(--navy);
+      color: white;
+      border-color: transparent;
+    }
+    .tip-list { list-style: none; padding: 0; }
+    .tip-list li {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: 0.9rem;
+      color: var(--gray-600);
+    }
+    .tip-list li:last-child { border-bottom: none; }
+    .tip-list li::before {
+      content: '✓';
+      color: var(--teal);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .alert-signs {
+      background: #FDE8E9;
+      border: 1px solid rgba(214,64,69,0.2);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+    }
+    .alert-signs h5 {
+      color: #B33438;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .alert-signs ul { list-style: none; padding: 0; }
+    .alert-signs li {
+      font-size: 0.88rem;
+      color: #6B2427;
+      padding: 0.3rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+    .alert-signs li::before { content: '🚨'; position: absolute; left: 0; font-size: 0.7rem; top: 0.35rem; }
+    .se-item {
+      background: var(--warm-white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      transition: box-shadow var(--transition);
+    }
+    .se-item:hover { box-shadow: var(--shadow); }
+    .se-item-header {
+      padding: 1.75rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      background: var(--cream);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .se-icon-large { font-size: 2.5rem; }
+    .se-item-body { padding: 1.75rem 2rem; }
+    .se-columns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; }
+    @media(max-width:700px) { .se-columns { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="main-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo"><div class="logo-mark">O+</div>OncoInfo</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="comprendre-cancer.html">Comprendre</a></li>
+        <li><a href="traitements.html">Traitements</a></li>
+        <li><a href="radiotherapie.html">Radiothérapie</a></li>
+        <li><a href="effets-secondaires.html" class="active">Effets secondaires</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-dark-toggle">🌙</button>
+        <button class="nav-burger" id="nav-burger">☰</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Accueil</a><span>/</span><span>Effets secondaires</span></div>
+    <span class="section-tag">Gestion & Prévention</span>
+    <h1>Effets secondaires des traitements</h1>
+    <p class="lead">Comprendre pourquoi ils surviennent, comment les prévenir et quand alerter votre équipe soignante.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="warning-box reveal" style="max-width:780px; margin:0 auto 3rem;">
+      <div class="info-box-icon">⚠️</div>
+      <p>Cette page donne des informations générales. Chaque traitement et chaque patient sont différents. Parlez toujours de vos symptômes à votre équipe soignante avant de prendre des médicaments ou de modifier votre alimentation.</p>
+    </div>
+
+    <!-- ── FATIGUE ── -->
+    <div class="se-item reveal">
+      <div class="se-item-header">
+        <div class="se-icon-large">😴</div>
+        <div>
+          <span class="se-tag frequent">Très fréquente</span>
+          <h3 style="margin:0;">Fatigue (asthénie)</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--gray-400);">Concerne la majorité des patients sous traitement anticancéreux</p>
+        </div>
+      </div>
+      <div class="se-item-body">
+        <div class="se-columns">
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Pourquoi ça arrive ?</h5>
+            <p style="font-size:0.9rem;">La fatigue oncologique est multifactorielle : la tumeur elle-même, l'anémie, l'inflammation, les effets des traitements sur les tissus sains, les troubles du sommeil, l'anxiété. Elle est différente de la fatigue ordinaire et ne disparaît pas avec le repos.</p>
+          </div>
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Conseils pratiques</h5>
+            <ul class="tip-list">
+              <li>Pratiquer une activité physique adaptée régulière (marche, vélo doux)</li>
+              <li>Respecter un rythme veille-sommeil régulier</li>
+              <li>Organiser les tâches par priorité, déléguer</li>
+              <li>Accepter l'aide de l'entourage</li>
+              <li>Mentionner la fatigue à votre médecin (traitements possibles)</li>
+            </ul>
+          </div>
+          <div>
+            <div class="alert-signs">
+              <h5>🚨 Consulter si</h5>
+              <ul>
+                <li>Fatigue brutalement aggravée</li>
+                <li>Essoufflement au repos</li>
+                <li>Palpitations</li>
+                <li>Teint très pâle (anémie sévère)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NAUSÉES ── -->
+    <div class="se-item reveal">
+      <div class="se-item-header">
+        <div class="se-icon-large">🤢</div>
+        <div>
+          <span class="se-tag frequent">Fréquente</span>
+          <h3 style="margin:0;">Nausées et vomissements</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--gray-400);">Très améliorés par les antiémétiques modernes</p>
+        </div>
+      </div>
+      <div class="se-item-body">
+        <div class="se-columns">
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Pourquoi ça arrive ?</h5>
+            <p style="font-size:0.9rem;">Certains médicaments de chimiothérapie activent des récepteurs dans l'estomac et le cerveau (zone chimioréceptrice). La radiothérapie abdominale peut aussi provoquer des nausées. Les traitements antiémétiques prophylactiques sont systématiquement associés.</p>
+          </div>
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Conseils pratiques</h5>
+            <ul class="tip-list">
+              <li>Prendre les antiémétiques prescrits, même préventivement</li>
+              <li>Petits repas fractionnés, fréquents</li>
+              <li>Éviter les aliments gras, épicés, très chauds</li>
+              <li>Privilégier le froid ou le tiède</li>
+              <li>Rester assis après les repas (30 min)</li>
+              <li>Gingembre, acupuncture : peuvent aider en complément</li>
+            </ul>
+          </div>
+          <div>
+            <div class="alert-signs">
+              <h5>🚨 Consulter si</h5>
+              <ul>
+                <li>Vomissements incoercibles (impossibilité de boire)</li>
+                <li>Perte de poids rapide</li>
+                <li>Vomissement de sang</li>
+                <li>Impossibilité de prendre les médicaments</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MUCITE ── -->
+    <div class="se-item reveal">
+      <div class="se-item-header">
+        <div class="se-icon-large">👄</div>
+        <div>
+          <span class="se-tag variable">Variable selon traitement</span>
+          <h3 style="margin:0;">Mucite buccale</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--gray-400);">Fréquente en cas de radiothérapie ORL ou de certaines chimiothérapies</p>
+        </div>
+      </div>
+      <div class="se-item-body">
+        <div class="se-columns">
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Pourquoi ça arrive ?</h5>
+            <p style="font-size:0.9rem;">Les cellules de la muqueuse buccale se renouvellent très vite. Les traitements qui perturbent la division cellulaire touchent donc aussi ces cellules saines, provoquant une inflammation, des rougeurs et des aphtes douloureux.</p>
+          </div>
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Conseils pratiques</h5>
+            <ul class="tip-list">
+              <li>Bain de bouche réguliers (bicarbonate + sérum physiologique)</li>
+              <li>Brossage doux avec brosse souple</li>
+              <li>Alimentation molle, tiède ou froide</li>
+              <li>Éviter alcool, tabac, épices</li>
+              <li>Antalgiques si douleurs (gel local, paracétamol)</li>
+              <li>Hydratation importante</li>
+            </ul>
+          </div>
+          <div>
+            <div class="alert-signs">
+              <h5>🚨 Consulter si</h5>
+              <ul>
+                <li>Impossibilité d'avaler des liquides</li>
+                <li>Fièvre associée (surinfection)</li>
+                <li>Douleurs très intenses non contrôlées</li>
+                <li>Perte de poids rapide</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ALOPÉCIE ── -->
+    <div class="se-item reveal">
+      <div class="se-item-header">
+        <div class="se-icon-large">💇</div>
+        <div>
+          <span class="se-tag variable">Selon les molécules</span>
+          <h3 style="margin:0;">Alopécie (chute des cheveux)</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--gray-400);">Temporaire dans la grande majorité des cas</p>
+        </div>
+      </div>
+      <div class="se-item-body">
+        <div class="se-columns">
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Pourquoi ça arrive ?</h5>
+            <p style="font-size:0.9rem;">Certains agents de chimiothérapie (taxanes, anthracyclines) bloquent la division des cellules du bulbe pileux. La chute commence généralement 2 à 4 semaines après le début du traitement. Les cheveux repoussent après l'arrêt.</p>
+          </div>
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Conseils pratiques</h5>
+            <ul class="tip-list">
+              <li>Casque réfrigérant (scalp cooling) : à discuter avec l'oncologue</li>
+              <li>Couper les cheveux court avant la chute</li>
+              <li>Perruque remboursée par l'assurance maladie</li>
+              <li>Foulards, turbans, chapeaux</li>
+              <li>Protection solaire du crâne</li>
+              <li>Accompagnement psychologique si nécessaire</li>
+            </ul>
+          </div>
+          <div>
+            <div class="info-box" style="margin:0;">
+              <div class="info-box-icon">💡</div>
+              <p style="font-size:0.85rem;">Les cheveux repoussent généralement 1 à 3 mois après la fin de la chimiothérapie. Ils peuvent revenir différents (texture, couleur) initialement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NEUROPATHIE ── -->
+    <div class="se-item reveal">
+      <div class="se-item-header">
+        <div class="se-icon-large">⚡</div>
+        <div>
+          <span class="se-tag variable">Oxaliplatine, taxanes</span>
+          <h3 style="margin:0;">Neuropathie périphérique</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--gray-400);">Fourmillements, engourdissements, douleurs dans les mains et les pieds</p>
+        </div>
+      </div>
+      <div class="se-item-body">
+        <div class="se-columns">
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Pourquoi ça arrive ?</h5>
+            <p style="font-size:0.9rem;">Certains médicaments endommagent les nerfs périphériques. L'oxaliplatine (côlon) provoque une forme aiguë au froid et une forme cumulative chronique. Les taxanes (sein, ovaire) affectent les fibres sensitives distales.</p>
+          </div>
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Conseils pratiques</h5>
+            <ul class="tip-list">
+              <li>Éviter le froid (gants, chaussettes chaudes pour oxaliplatine)</li>
+              <li>Ne pas saisir d'objets froids sans gants</li>
+              <li>Chaussures bien ajustées, antidérapantes</li>
+              <li>Massage des pieds et des mains</li>
+              <li>Signaler toute aggravation (adaptation possible des doses)</li>
+            </ul>
+          </div>
+          <div>
+            <div class="alert-signs">
+              <h5>🚨 Consulter si</h5>
+              <ul>
+                <li>Douleurs intenses, brûlures persistantes</li>
+                <li>Perte d'équilibre, chutes</li>
+                <li>Impossibilité de tenir des objets</li>
+                <li>Extension des symptômes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── IMMUNO TOXICITÉS ── -->
+    <div class="se-item reveal">
+      <div class="se-item-header">
+        <div class="se-icon-large">🛡️</div>
+        <div>
+          <span class="se-tag rare">Immunothérapie</span>
+          <h3 style="margin:0;">Toxicités immuno-liées</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--gray-400);">Effets spécifiques aux inhibiteurs de points de contrôle</p>
+        </div>
+      </div>
+      <div class="se-item-body">
+        <div class="se-columns">
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Pourquoi ça arrive ?</h5>
+            <p style="font-size:0.9rem;">En stimulant le système immunitaire contre la tumeur, les inhibiteurs de checkpoint peuvent provoquer une réaction inflammatoire contre des organes sains : thyroïde, intestin, poumon, foie, glandes surrénales, peau, articulations.</p>
+          </div>
+          <div>
+            <h5 style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); margin-bottom:0.75rem;">Signes d'alerte à connaître</h5>
+            <ul class="tip-list">
+              <li>Diarrhée inhabituelle (colite immune)</li>
+              <li>Essoufflement, toux sèche (pneumopathie)</li>
+              <li>Jaunisse (hépatite immune)</li>
+              <li>Fatigue inexpliquée, prise de poids (thyroïde)</li>
+              <li>Rash cutané étendu</li>
+              <li>Douleurs articulaires intenses</li>
+            </ul>
+          </div>
+          <div>
+            <div class="alert-signs">
+              <h5>🚨 Consulter RAPIDEMENT si</h5>
+              <ul>
+                <li>Diarrhée sévère ou sang dans les selles</li>
+                <li>Essoufflement nouveau ou aggravé</li>
+                <li>Douleur thoracique</li>
+                <li>Jaunisse ou urines foncées</li>
+                <li>Tout symptôme inhabituel sous immunothérapie</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Quand appeler en urgence -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag" style="background:#FDE8E9; color:#B33438;">Urgences</span>
+      <h2>Quand appeler en urgence ?</h2>
+      <p class="lead">Certains signes nécessitent de contacter immédiatement votre équipe ou de composer le 15 (SAMU).</p>
+    </div>
+    <div class="grid-3" style="max-width:900px; margin:0 auto;">
+      <div class="card reveal" style="border-top:3px solid #D64045;">
+        <h4>🌡️ Fièvre</h4>
+        <p>Toute fièvre ≥ 38,5°C sous chimiothérapie doit être signalée en urgence (risque de neutropénie fébrile).</p>
+      </div>
+      <div class="card reveal" style="border-top:3px solid #D64045;">
+        <h4>🫁 Essoufflement</h4>
+        <p>Essoufflement nouveau ou rapidement aggravé : peut témoigner d'une pneumopathie, embolie ou complication cardiaque.</p>
+      </div>
+      <div class="card reveal" style="border-top:3px solid #D64045;">
+        <h4>🧠 Signes neurologiques</h4>
+        <p>Confusion, déficit moteur, troubles de la parole ou de la vision : consultation neurologique urgente.</p>
+      </div>
+      <div class="card reveal" style="border-top:3px solid #C9952A;">
+        <h4>💧 Diarrhée sévère</h4>
+        <p>Plus de 4 selles liquides/jour, surtout sous immunothérapie ou chimiothérapie : risque de déshydratation.</p>
+      </div>
+      <div class="card reveal" style="border-top:3px solid #C9952A;">
+        <h4>🤮 Vomissements incoercibles</h4>
+        <p>Impossibilité de boire ou d'avaler les médicaments pendant plus de 24h.</p>
+      </div>
+      <div class="card reveal" style="border-top:3px solid #C9952A;">
+        <h4>🩸 Saignement</h4>
+        <p>Sang dans les urines, les selles, les crachats ou une plaie qui ne cicatrise pas : à signaler rapidement.</p>
+      </div>
+    </div>
+    <div class="info-box reveal" style="max-width:780px; margin:2rem auto 0;">
+      <div class="info-box-icon">📞</div>
+      <p>Votre équipe soignante vous remet généralement un numéro de téléphone d'urgence. Conservez-le. En l'absence de ce numéro : composez le <strong>15 (SAMU)</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<div style="padding:2rem 0;">
+  <div class="container">
+    <div class="disclaimer">⚕️ Ce site fournit une information générale. Il ne remplace pas une consultation médicale ni les décisions de votre équipe soignante.</div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:1.5rem; margin-top:0;">
+      <p><a href="../index.html" style="color:rgba(255,255,255,0.5);">← Retour à l'accueil</a></p>
+      <p style="font-size:0.8rem; color:rgba(255,255,255,0.4);">© 2025 OncoInfo</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
